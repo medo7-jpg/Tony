@@ -1,9 +1,9 @@
-name: Unzip File
+name: Unzip Any File
 on:
-  workflow_dispatch: # يسمح لك بتشغيل الأداة بضغطة زر متى شئت
+  workflow_dispatch:
 
 permissions:
-  contents: write # يمنح الأداة صلاحية تعديل الملفات داخل المستودع
+  contents: write
 
 jobs:
   unzip:
@@ -12,15 +12,20 @@ jobs:
       - name: سحب الملفات
         uses: actions/checkout@v4
 
-      - name: فك الضغط وحذف الملف المضغوط
+      - name: فك ضغط أي ملف ZIP موجود
         run: |
-          unzip -o albda3_phase56_fixed (1).zip
-          rm albda3_phase56_fixed (1).zip
+          for f in *.zip; do
+            if [ -f "$f" ]; then
+              echo "Unzipping $f..."
+              unzip -o "$f"
+              rm "$f"
+            fi
+          done
 
-      - name: حفظ الملفات المفكوكة في المستودع
+      - name: حفظ الملفات المفكوكة
         run: |
           git config user.name "GitHub Action"
           git config user.email "action@github.com"
           git add .
-          git commit -m "فك ضغط الملفات تلقائياً"
+          git commit -m "فك ضغط الملفات تلقائياً" || exit 0
           git push
