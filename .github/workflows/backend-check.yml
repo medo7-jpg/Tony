@@ -1,0 +1,117 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main, master, audit-fixes-2026]
+    paths:
+      - "phase51_work/backend/**"
+      - "phase51_work/student.html"
+      - "phase51_work/teacher.html"
+      - "phase51_work/parent.html"
+      - ".github/workflows/backend-check.yml"
+  pull_request:
+    branches: [main, master]
+    paths:
+      - "phase51_work/backend/**"
+      - "phase51_work/student.html"
+      - "phase51_work/teacher.html"
+      - "phase51_work/parent.html"
+      - ".github/workflows/backend-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  backend-check:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root_test_password
+          MYSQL_DATABASE: albda3_test
+          MYSQL_USER: albda3_test
+          MYSQL_PASSWORD: albda3_test_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot_test_password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    defaults:
+      run:
+        working-directory: phase51_work/backend/backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: phase51_work/backend/backend/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Build backend
+        run: npm run build
+
+      - name: Deployment configuration tests
+        run: npm run test:config
+
+      - name: Frontend escaping tests
+        run: npm run test:frontend
+
+      - name: Authorization and security policy tests
+        run: npm run test:policy
+
+      - name: Verify baseline migration is present
+        run: |
+          test -f db-migrations/0000_baseline.sql || {
+            echo "::error::db-migrations/0000_baseline.sql is missing. Restore the generated baseline SQL from the schema snapshot before merging or deploying."
+            exit 1
+          }
+
+      - name: Apply migrations to clean MySQL 8.4
+        run: npm run db:migrate
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_USER: albda3_test
+          DB_PASS: albda3_test_password
+          DB_NAME: albda3_test
+
+      - name: Database smoke tests
+        run: npm run test:db
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_USER: albda3_test
+          DB_PASS: albda3_test_password
+          DB_NAME: albda3_test
+
+      - name: End-to-end security tests
+        run: npm run test:e2e
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_USER: albda3_test
+          DB_PASS: albda3_test_password
+          DB_NAME: albda3_test
+
+      - name: Unit tests
+        run: npm test
+        env:
+          JWT_SECRET: ci_secret_ci_secret_ci_secret_ci_secret_1234
+          NODE_ENV: test
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_USER: albda3_test
+          DB_PASS: albda3_test_password
+          DB_NAME: albda3_test
