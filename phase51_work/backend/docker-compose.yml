@@ -1,0 +1,142 @@
+services:
+  # ── MySQL Database ───────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: albda3_db
+    restart: always
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS}
+      MYSQL_DATABASE:      ${DB_NAME}
+      MYSQL_USER:          ${DB_USER}
+      MYSQL_PASSWORD:      ${DB_PASS}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./mysql/my.cnf:/etc/mysql/conf.d/my.cnf:ro
+    ports:
+      - "127.0.0.1:3306:3306"   # localhost only - not exposed to internet
+    networks:
+      - albda3_net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASS}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Database schema: runs once, applies ./db-migrations, then exits ──
+  migrate:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: albda3-backend:latest
+    container_name: albda3_migrate
+    restart: "no"
+    command: ["node", "dist/migrate.js"]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      DB_NAME: ${DB_NAME}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - albda3_net
+
+  # ── Backend API ──────────────────────────────
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: albda3-backend:latest
+    container_name: albda3_api
+    restart: always
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      DB_HOST:        db
+      DB_PORT:        3306
+      DB_USER:        ${DB_USER}
+      DB_PASS:        ${DB_PASS}
+      DB_NAME:        ${DB_NAME}
+      JWT_SECRET:     ${JWT_SECRET}
+      JWT_EXPIRES_IN: 7d
+      ADMIN_JWT_EXPIRES_IN: ${ADMIN_JWT_EXPIRES_IN:-12h}
+      PORT:           3000
+      NODE_ENV:       production
+      FRONTEND_URL:   ${FRONTEND_URL}
+      BUNNY_API_KEY:      ${BUNNY_API_KEY}
+      BUNNY_STORAGE_ZONE: ${BUNNY_STORAGE_ZONE}
+      BUNNY_STORAGE_HOST: ${BUNNY_STORAGE_HOST}
+      BUNNY_CDN_URL:      ${BUNNY_CDN_URL}
+      BUNNY_CDN_TOKEN_KEY: ${BUNNY_CDN_TOKEN_KEY}
+      BUNNY_CDN_TOKEN_AUTH_ENABLED: ${BUNNY_CDN_TOKEN_AUTH_ENABLED}
+      ADMIN_EMAIL:    ${ADMIN_EMAIL}
+      ADMIN_PASS:     ${ADMIN_PASS}
+      # One-time-code delivery: SMTP (direct e-mail) and/or a webhook bridge. At least one is required.
+      SMTP_HOST:      ${SMTP_HOST:-}
+      SMTP_PORT:      ${SMTP_PORT:-587}
+      SMTP_SECURE:    ${SMTP_SECURE:-}
+      SMTP_USER:      ${SMTP_USER:-}
+      SMTP_PASS:      ${SMTP_PASS:-}
+      SMTP_FROM:      ${SMTP_FROM:-}
+      OTP_DELIVERY_URL:    ${OTP_DELIVERY_URL:-}
+      OTP_DELIVERY_SECRET: ${OTP_DELIVERY_SECRET:-}
+      EXAM_RETRY_COOLDOWN_MIN: ${EXAM_RETRY_COOLDOWN_MIN:-5}
+      EXAM_MAX_ATTEMPTS:       ${EXAM_MAX_ATTEMPTS:-10}
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - albda3_net
+    # لا تعرض الـ API مباشرة — Nginx هو اللي بيتكلم معاه
+    expose:
+      - "3000"
+
+  # ── Nginx Reverse Proxy ──────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: albda3_nginx
+    restart: always
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/proxy_api.conf:/etc/nginx/proxy_api.conf:ro
+      - ../student.html:/usr/share/nginx/html/student.html:ro
+      - ../teacher.html:/usr/share/nginx/html/teacher.html:ro
+      - ../parent.html:/usr/share/nginx/html/parent.html:ro
+      - ../board.html:/usr/share/nginx/html/board.html:ro
+      - ../library.html:/usr/share/nginx/html/library.html:ro
+      - ./frontend/api.js:/usr/share/nginx/html/api.js:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro               # SSL certs (Let's Encrypt)
+      - nginx_logs:/var/log/nginx
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - albda3_net
+
+volumes:
+  db_data:
+  nginx_logs:
+
+networks:
+  albda3_net:
+    driver: bridge

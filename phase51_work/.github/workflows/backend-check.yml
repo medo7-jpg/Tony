@@ -1,0 +1,73 @@
+name: Backend TypeScript and integration checks
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend-check:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root_test_password
+          MYSQL_DATABASE: albda3_test
+          MYSQL_USER: albda3_test
+          MYSQL_PASSWORD: albda3_test_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot_test_password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    defaults:
+      run:
+        working-directory: backend/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/backend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run test:config
+      - run: npm run test:frontend
+      - run: npm run test:policy
+      - name: Build the database from db-migrations (same step production runs)
+        run: npm run db:migrate
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_USER: albda3_test
+          DB_PASS: albda3_test_password
+          DB_NAME: albda3_test
+      - run: npm run test:db
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_USER: albda3_test
+          DB_PASS: albda3_test_password
+          DB_NAME: albda3_test
+      - name: End-to-end security tests against real MySQL
+        run: npm run test:e2e
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_USER: albda3_test
+          DB_PASS: albda3_test_password
+          DB_NAME: albda3_test
+      - run: npm test
+        env:
+          JWT_SECRET: ci_secret_ci_secret_ci_secret_ci_secret_1234
+          NODE_ENV: test
+          DB_HOST: 127.0.0.1
+          DB_USER: albda3_test
+          DB_PASS: albda3_test_password
+          DB_NAME: albda3_test

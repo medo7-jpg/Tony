@@ -1,0 +1,45 @@
+{
+  "name": "albda3-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "db:studio": "drizzle-kit studio",
+    "db:migrate": "node dist/migrate.js",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run build",
+    "test": "tsx --test test/*.test.ts",
+    "test:config": "node --test test/deployment-config.test.mjs",
+    "test:frontend-api": "node --test test/frontend-api-client.test.mjs",
+    "test:policy": "node --experimental-strip-types --test test/payment-policy.test.ts test/parent-access-policy.test.ts test/video-access-policy.test.ts test/library-access.test.ts test/staff-permission-policy.test.ts test/upload-security-policy.test.ts",
+    "test:db": "node --test test/database-smoke.test.mjs",
+    "db:generate": "drizzle-kit generate --config drizzle.baseline.config.ts",
+    "db:migrate:dev": "tsx src/migrate.ts",
+    "test:frontend": "node --test test/frontend-escaping.test.mjs",
+    "test:e2e": "tsx --test test-e2e/*.test.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@hono/zod-validator": "^0.9.1",
+    "axios": "^1.7.7",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.6.3",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.3",
+    "nodemailer": "^10.6.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.7.5",
+    "@types/nodemailer": "^8.0.2",
+    "drizzle-kit": "^0.28.1",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>لوحة المدرس — المبدع في الرياضة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#020409;--s1:#060a12;--s2:#0c1220;--s3:#111a2e;
+  --bd:#182234;--bd2:#1f2f48;
+  --p:#3b7ff5;--p2:#1a56db;--pg:#3b7ff514;
+  --g:#f0a500;--g2:#c47d00;--gg:#f0a50012;
+  --gr:#0ea872;--re:#e5384a;--pu:#7c5ce8;
+  --tx:#e8f0fe;--mu:#4a6080;--mu2:#7d99b8;
+  --r:13px;--sh:0 12px 48px rgba(0,0,0,.85);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
+.navbar{position:sticky;top:0;z-index:200;background:rgba(2,4,9,.97);backdrop-filter:blur(24px);border-bottom:1px solid var(--bd);height:58px;display:flex;align-items:center;padding:0 16px;gap:6px}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Tajawal',sans-serif;font-weight:900;font-size:15px;flex-shrink:0;margin-right:12px;white-space:nowrap}
+.brand-ic{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--p),var(--pu));display:grid;place-items:center;font-size:16px;flex-shrink:0;box-shadow:0 0 14px var(--pg)}
+.ntabs{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.ntabs::-webkit-scrollbar{display:none}
+.ntab{display:flex;align-items:center;gap:5px;padding:7px 11px;border-radius:9px;background:transparent;border:none;color:var(--mu2);font-family:'Cairo',sans-serif;font-weight:700;font-size:12px;cursor:pointer;transition:.18s;white-space:nowrap;flex-shrink:0;position:relative}
+.ntab:hover{background:var(--s2);color:var(--tx)}
+.ntab.active{background:var(--pg);color:var(--p);border:1px solid var(--p)18}
+.ntab .ic{font-size:14px}
+.nb{position:absolute;top:3px;left:3px;background:var(--re);color:#fff;font-size:9px;font-weight:900;min-width:16px;height:16px;border-radius:8px;display:none;place-items:center;padding:0 3px}
+.nb.on{display:grid}
+.nav-r{margin-right:auto;display:flex;align-items:center;gap:7px;flex-shrink:0}
+.page{display:none;padding:20px 18px;max-width:1280px;margin:0 auto}
+.page.active{display:block}
+.login-wrap{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 40%,#0a1e4412,transparent),var(--bg)}
+.login-box{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:36px;width:min(380px,94vw);box-shadow:var(--sh)}
+.cd{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px}
+.cd h3{font-family:'Tajawal',sans-serif;font-weight:900;font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.g2{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:860px){.g2{grid-template-columns:1fr 1fr}}
+.g4{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:1050px){.g4{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:12px;transition:.2s}
+.stat:hover{border-color:var(--p);transform:translateY(-2px)}
+.stat-ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.stat-n{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:900}
+.stat-l{color:var(--mu2);font-size:11px;margin-top:2px}
+.fg{margin-bottom:12px}
+label{display:block;color:var(--mu2);font-size:11px;font-weight:700;margin-bottom:5px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:10px 12px;border-radius:10px;font-family:'Cairo',sans-serif;font-size:12px;outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px var(--pg)}
+select option{background:var(--s2)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:10px;font-family:'Cairo',sans-serif;font-weight:700;font-size:12px;cursor:pointer;border:none;transition:.2s;white-space:nowrap}
+.bp{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}
+.bp:hover{transform:translateY(-1px)}
+.bgr{background:linear-gradient(135deg,var(--gr),#059669);color:#fff}
+.bgr:hover{transform:translateY(-1px)}
+.bre{background:linear-gradient(135deg,var(--re),#c0212f);color:#fff}
+.bre:hover{transform:translateY(-1px)}
+.bgo{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff}
+.bgo:hover{transform:translateY(-1px)}
+.bgh{background:var(--s2);border:1px solid var(--bd);color:var(--tx)}
+.bgh:hover{border-color:var(--p)}
+.bsm{padding:6px 11px;font-size:11px}
+.bfl{width:100%;justify-content:center}
+.ms{padding:10px 13px;border-radius:9px;font-weight:700;font-size:12px;margin-top:9px}
+.ms.ok{background:#0ea87218;border:1px solid #0ea87230;color:var(--gr)}
+.ms.er{background:#e5384a18;border:1px solid #e5384a28;color:var(--re)}
+.ms.in{background:var(--pg);border:1px solid var(--p)18;color:var(--p)}
+.bdg{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:700;white-space:nowrap}
+.b-g{background:#0ea87218;color:var(--gr);border:1px solid #0ea87230}
+.b-r{background:#e5384a18;color:var(--re);border:1px solid #e5384a28}
+.b-p{background:var(--pg);color:var(--p);border:1px solid var(--p)18}
+.b-gold{background:var(--gg);color:var(--g);border:1px solid var(--g)18}
+.b-pu{background:#7c5ce818;color:var(--pu);border:1px solid #7c5ce828}
+.b-gray{background:var(--s2);color:var(--mu);border:1px solid var(--bd)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{background:linear-gradient(135deg,#040710,#08101e);color:var(--tx);padding:9px 11px;text-align:center;font-size:11px;font-weight:700;white-space:nowrap}
+.tbl td{padding:9px 11px;border-bottom:1px solid var(--bd);text-align:center;font-size:11px;vertical-align:middle}
+.tbl tr:hover td{background:var(--s2)}
+.img-pr{width:52px;height:36px;object-fit:cover;border-radius:6px;border:1px solid var(--bd);cursor:pointer;transition:.2s}
+.img-pr:hover{transform:scale(1.15)}
+
+/* VIDEO UPLOAD */
+.upzone{border:2px dashed var(--bd);border-radius:14px;padding:32px 20px;text-align:center;cursor:pointer;transition:.22s;background:var(--pg);position:relative;overflow:hidden}
+.upzone:hover,.upzone.drag{border-color:var(--p);background:#3b7ff520}
+.upzone.drag{transform:scale(1.01)}
+.upzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:300px}
+.prog-t{height:10px;background:var(--bd);border-radius:5px;overflow:hidden;margin-top:10px;display:none}
+.prog-f{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--p),var(--pu),var(--gr));background-size:200%;animation:progShift 1.4s linear infinite;transition:width .15s}
+@keyframes progShift{0%{background-position:0%}100%{background-position:200%}}
+.prog-i{display:none;justify-content:space-between;font-size:11px;color:var(--mu2);margin-top:5px}
+
+/* EXAM BUILDER */
+.qblk{background:var(--bg);border:1px solid var(--bd2);border-radius:10px;padding:14px;margin-bottom:10px;position:relative}
+.qn{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pu));color:#fff;display:grid;place-items:center;font-size:10px;font-weight:900}
+.qch{display:flex;gap:7px;align-items:center;margin-bottom:6px}
+.qchl{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:900;flex-shrink:0;cursor:pointer;transition:.18s;border:1.5px solid var(--bd)}
+.qchl.cor{background:var(--gr);color:#fff;border-color:var(--gr)}
+.qchl:not(.cor):hover{border-color:var(--p)}
+.gstat{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
+.gstat-item{text-align:center;padding:7px 14px;border-radius:9px;flex:1;min-width:80px}
+
+/* AUDIO PLAYER BOX */
+.aud-box{background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:10px;margin-top:7px}
+.aud-box audio{width:100%;height:36px;display:block;border-radius:7px}
+.aud-dur{color:var(--p);font-size:10px;font-weight:700;margin-top:4px}
+
+/* QA Card */
+.qa-card{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:10px;transition:.18s;cursor:pointer}
+.qa-card:hover{border-color:var(--p)30}
+.qa-card.new-q{border-color:var(--p)30;background:var(--pg)}
+.qa-aud{display:flex;align-items:center;gap:6px;margin-top:6px;color:var(--p);font-size:12px;font-weight:700}
+
+.tc{position:fixed;bottom:20px;left:20px;display:flex;flex-direction:column;gap:7px;z-index:9999}
+.ti{background:var(--s1);border:1px solid var(--bd);border-radius:11px;padding:11px 15px;font-size:12px;font-weight:700;box-shadow:var(--sh);animation:sli .3s ease;display:flex;align-items:center;gap:8px;max-width:300px}
+@keyframes sli{from{transform:translateX(-110%) scale(.92);opacity:0}to{transform:none;opacity:1}}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="tc" id="tc"></div>
+
+<!-- LOGIN -->
+<div id="LP" class="login-wrap">
+  <div class="login-box">
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="font-size:50px;margin-bottom:8px;filter:drop-shadow(0 0 18px #3b7ff760)">&#x1F4D0;</div>
+      <div style="font-family:'Tajawal',sans-serif;font-size:21px;font-weight:900">لوحة تحكم المدرس</div>
+      <div style="color:var(--mu2);font-size:12px;margin-top:3px">المبدع في الرياضة</div>
+    </div>
+    <div class="fg"><label>البريد الإلكتروني للمدرس</label><input id="au" type="email" autocomplete="username" placeholder="teacher@example.com"/></div>
+    <div class="fg"><label>كلمة المرور</label><input type="password" id="ap" autocomplete="current-password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')aLg()"/></div>
+    <button class="btn bp bfl" style="padding:12px;font-size:13px" onclick="aLg()">&#x1F680; دخول</button>
+    <div id="aLM"></div>
+    <div style="color:var(--mu);font-size:10px;text-align:center;margin-top:12px;border-top:1px solid var(--bd);padding-top:10px">استخدم بيانات حساب المدرس التي تم إعدادها على الخادم</div>
+  </div>
+</div>
+
+<!-- SHELL -->
+<div id="SH" style="display:none">
+
+<nav class="navbar">
+  <div class="ntabs" id="navTabs">
+    <button class="ntab active" data-pg="dash" onclick="go('dash')"><span class="ic">&#x1F4CA;</span> التحكم</button>
+    <button class="ntab" data-pg="pays" onclick="go('pays')"><span class="ic">&#x1F4B3;</span> الدفع <span class="nb" id="nb-pays">0</span></button>
+    <button class="ntab" data-pg="stus" onclick="go('stus')"><span class="ic">&#x1F465;</span> الطلاب</button>
+    <button class="ntab" data-pg="grades" onclick="go('grades')"><span class="ic">&#x1F3C6;</span> الدرجات</button>
+    <button class="ntab" data-pg="devices" onclick="go('devices')"><span class="ic">&#x1F4F1;</span> الأجهزة <span class="nb" id="nb-dev">0</span></button>
+    <button class="ntab" data-pg="videos" onclick="go('videos')"><span class="ic">&#x1F3AC;</span> الفيديوهات</button>
+    <button class="ntab" data-pg="exams" onclick="go('exams')"><span class="ic">&#x1F4DD;</span> الامتحانات</button>
+    <button class="ntab" data-pg="qa" onclick="go('qa')"><span class="ic">&#x1F4AC;</span> الأسئلة <span class="nb" id="nb-qa">0</span></button>
+    <button class="ntab" data-pg="editreqs" onclick="go('editreqs')"><span class="ic">&#x270F;&#xFE0F;</span> التعديلات <span class="nb" id="nb-ed">0</span></button>
+    <button class="ntab" data-pg="offers" onclick="go('offers')"><span class="ic">&#x1F381;</span> العروض</button>
+    <button class="ntab" data-pg="cfg" onclick="go('cfg')"><span class="ic">&#x2699;&#xFE0F;</span> الإعدادات</button>
+    <a class="ntab" href="board.html" style="text-decoration:none">✏️ السبورة</a>
+    <a class="ntab" href="library.html" style="text-decoration:none">📚 المكتبة</a>
+  </div>
+  <div class="nav-r">
+    <div style="background:var(--s2);border:1px solid var(--bd);padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 6px var(--gr);display:inline-block"></span>مستر عادل &#x1F468;&#x200D;&#x1F3EB;
+    </div>
+    <button class="btn bgh bsm" onclick="aLo()">خروج</button>
+  </div>
+  <div class="brand"><div class="brand-ic">&#x1F4D0;</div>المبدع في الرياضة</div>
+</nav>
+
+<!-- DASH -->
+<div id="p-dash" class="page active">
+  <div class="g4" style="margin-bottom:18px" id="stCards"></div>
+  <div class="g2" style="gap:16px">
+    <div class="cd"><h3>&#x23F3; آخر طلبات الدفع</h3><div id="rPays"></div></div>
+    <div class="cd"><h3>&#x1F4AC; أسئلة تنتظر رداً</h3><div id="rQAs"></div></div>
+  </div>
+</div>
+
+<!-- PAYS -->
+<div id="p-pays" class="page">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
+    <select id="pyFt" onchange="rPays()" style="max-width:140px">
+      <option value="all">الكل</option><option value="pending">معلقة</option>
+      <option value="accepted">مقبولة</option><option value="rejected">مرفوضة</option>
+    </select>
+    <input id="pyQ" placeholder="بحث..." style="max-width:200px" oninput="rPays()"/>
+    <span id="pyCnt" class="bdg b-p">0</span>
+  </div>
+  <div class="cd" style="overflow-x:auto"><div id="pTbl"></div></div>
+</div>
+
+<!-- STUS -->
+<div id="p-stus" class="page">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+    <input id="stQ" placeholder="بحث..." style="max-width:220px" oninput="rStus()"/>
+    <select id="stStg" onchange="rStus()" style="max-width:160px">
+      <option value="">كل المراحل</option>
+      <option>أولى إعدادي</option><option>ثانية إعدادي</option><option>ثالثة إعدادي</option>
+      <option>أولى ثانوي</option><option>ثانية ثانوي</option><option>ثالثة ثانوي</option>
+    </select>
+    <button class="btn bgo bsm" onclick="expAllScores()">&#x1F4CA; تصدير كل الدرجات</button>
+  </div>
+  <div class="cd" style="overflow-x:auto"><div id="sTbl"></div></div>
+</div>
+
+<!-- GRADES -->
+<div id="p-grades" class="page">
+  <div class="cd" style="margin-bottom:14px">
+    <h3>&#x2795; إضافة درجة يدوياً</h3>
+    <div class="g2" style="gap:9px">
+      <div class="fg"><label>البريد الإلكتروني</label><input id="ge" placeholder="student@email.com"/></div>
+      <div class="fg"><label>اسم الامتحان</label><input id="gex" placeholder="امتحان الفصل الأول"/></div>
+      <div class="fg"><label>الدرجة</label><input id="gs" type="number" min="0" placeholder="0"/></div>
+      <div class="fg"><label>الدرجة الكاملة</label><input id="gf" type="number" min="1" placeholder="10"/></div>
+    </div>
+    <button class="btn bgr bsm" onclick="addGrade()">حفظ الدرجة &#x2705;</button>
+    <div id="gMsg"></div>
+  </div>
+  <div class="cd" style="margin-bottom:14px;border-color:var(--p)18">
+    <div style="font-family:'Tajawal',sans-serif;font-weight:900;font-size:14px;margin-bottom:12px;color:var(--p)">&#x1F50D; تصفية الدرجات</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+      <div style="flex:1;min-width:130px"><label>المرحلة</label>
+        <select id="grStg" onchange="rGrades();loadStudentProgress();loadActivityAnalytics()">
+          <option value="">كل المراحل</option>
+          <option>أولى إعدادي</option><option>ثانية إعدادي</option><option>ثالثة إعدادي</option>
+          <option>أولى ثانوي</option><option>ثانية ثانوي</option><option>ثالثة ثانوي</option>
+        </select>
+      </div>
+      <div style="flex:1;min-width:130px"><label>الامتحان</label>
+        <select id="grExam" onchange="rGrades()"><option value="">كل الامتحانات</option></select>
+      </div>
+      <div style="flex:1;min-width:130px"><label>السنة</label>
+        <select id="grYear" onchange="rGrades()"><option value="">كل السنوات</option></select>
+      </div>
+      <div style="flex:1;min-width:120px"><label>الحالة</label>
+        <select id="grPass" onchange="rGrades()">
+          <option value="">الكل</option><option value="pass">ناجح فقط</option><option value="fail">راسب فقط</option>
+        </select>
+      </div>
+      <div style="flex:2;min-width:150px"><label>بحث</label>
+        <input id="grQ" placeholder="ابحث..." oninput="rGrades()"/>
+      </div>
+      <button class="btn bgh bsm" onclick="clearGF()">&#x21BA; مسح</button>
+      <button class="btn bgo bsm" onclick="expGrades()">&#x2B07;&#xFE0F; تصدير</button>
+    </div>
+    <div class="gstat" id="gradeStats"></div>
+  </div>
+  <div class="cd" style="margin-bottom:14px;overflow-x:auto">
+    <h3 style="margin-bottom:10px">📊 ملخص أداء الامتحانات</h3>
+    <div id="examReportSummary" style="color:var(--mu2);font-size:12px">جاري تحميل ملخص الأداء...</div>
+  </div>
+  <div class="cd" style="margin-bottom:14px;overflow-x:auto">
+    <h3 style="margin-bottom:8px">📚 متابعة تقدم الطلاب في الدروس</h3>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <span style="color:var(--mu2);font-size:11px">يعرض إكمال الفيديوهات حسب المرحلة، والتفاصيل لكل طالب.</span>
+      <button class="btn bgh bsm" onclick="loadStudentProgress()">↻ تحديث</button>
+    </div>
+    <div id="studentProgressReport" style="color:var(--mu2);font-size:12px">جاري تحميل تقدم الطلاب...</div>
+    <div id="studentProgressDetail" style="margin-top:12px"></div>
+  </div>
+  <div class="cd" style="margin-bottom:14px;overflow-x:auto">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+      <div><h3 style="margin-bottom:4px">📈 تحليلات نشاط الطلاب</h3><div style="color:var(--mu2);font-size:11px">مؤشرات الدخول والمشاهدة والامتحانات، مع قائمة الطلاب غير النشطين.</div></div>
+      <div style="display:flex;gap:8px;align-items:center"><select id="activityDays" onchange="loadActivityAnalytics()"><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يوماً</option><option value="90">آخر 90 يوماً</option></select><button class="btn bgh bsm" onclick="loadActivityAnalytics()">↻ تحديث</button></div>
+    </div>
+    <div id="activityAnalytics" style="margin-top:12px;color:var(--mu2);font-size:12px">جاري تحميل التحليلات...</div>
+  </div>
+  <div class="cd" style="overflow-x:auto"><div id="gTbl"></div></div>
+</div>
+
+<!-- DEVICES -->
+<div id="p-devices" class="page">
+  <div class="cd">
+    <h3>&#x1F4F1; طلبات تفعيل أجهزة جديدة</h3>
+    <div style="color:var(--mu2);font-size:12px;margin-bottom:14px">عند دخول طالب من جهاز جديد يصلك الطلب هنا</div>
+    <div id="devList"></div>
+  </div>
+</div>
+
+<!-- EDIT REQS -->
+<div id="p-editreqs" class="page">
+  <div class="cd"><h3>&#x270F;&#xFE0F; طلبات تعديل البيانات</h3><div id="editList"></div></div>
+</div>
+
+<!-- VIDEOS -->
+<div id="p-videos" class="page">
+  <div class="g2" style="gap:18px;align-items:start">
+    <div>
+      <div class="cd" style="margin-bottom:14px">
+        <h3>&#x1F3AC; رفع فيديو جديد</h3>
+        <div class="upzone" id="upZone">
+          <input type="file" id="vf" accept="video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm" onchange="onFilePick(this)"/>
+          <div style="font-size:44px;margin-bottom:10px" id="upIco">&#x1F3AC;</div>
+          <div style="font-weight:900;font-size:14px;color:var(--tx);margin-bottom:5px" id="upLbl">اسحب الفيديو هنا أو اضغط للاختيار</div>
+          <div style="color:var(--mu2);font-size:12px" id="upSub">MP4, MKV, AVI, MOV, WebM — أي حجم بدون قيود (حتى 1000GB)</div>
+        </div>
+        <!-- File Preview -->
+        <div id="filePrev" style="display:none;margin-top:12px;background:var(--s2);border-radius:10px;padding:12px;border:1px solid var(--bd)">
+          <div style="display:flex;align-items:center;gap:9px">
+            <div style="font-size:22px">&#x1F3AC;</div>
+            <div style="flex:1">
+              <div style="font-weight:700;font-size:12px" id="prevNm"></div>
+              <div style="color:var(--mu2);font-size:11px" id="prevSz"></div>
+            </div>
+            <button onclick="clearFile()" style="background:var(--re)18;border:1px solid var(--re)28;color:var(--re);padding:3px 9px;border-radius:7px;cursor:pointer;font-size:11px;font-weight:700">&#x2715; إلغاء</button>
+          </div>
+        </div>
+        <!-- Upload Progress -->
+        <div class="prog-t" id="progT"><div class="prog-f" id="progF" style="width:0"></div></div>
+        <div class="prog-i" id="progI">
+          <span id="progP">0%</span>
+          <span id="progS" style="color:var(--p);font-weight:700"></span>
+          <span id="progSpd"></span>
+        </div>
+      </div>
+      <div class="cd">
+        <h3>&#x1F4CB; بيانات الفيديو</h3>
+        <div class="g2" style="gap:9px">
+          <div class="fg"><label>اسم الدرس</label><input id="vn" placeholder="المعادلات الخطية — الحصة الأولى"/></div>
+          <div class="fg"><label>المرحلة</label>
+            <select id="vs" onchange="loadVideoSubjects()"><option value="">— اختر —</option>
+              <option>أولى إعدادي</option><option>ثانية إعدادي</option><option>ثالثة إعدادي</option>
+              <option>أولى ثانوي</option><option>ثانية ثانوي</option><option>ثالثة ثانوي</option>
+            </select>
+          </div>
+          <div class="fg"><label>المادة</label><select id="vsubject"><option value="">اختر المرحلة أولاً</option></select><button class="btn bgh bsm" type="button" onclick="addVideoSubject()" style="margin-top:5px">+ إضافة مادة للمرحلة</button></div>
+          <div class="fg"><label>الشهر / القسم</label><input id="vm" type="month"/></div>
+          <div class="fg"><label>الترتيب داخل المادة والشهر</label><input id="vo" type="number" min="1" value="1"/></div>
+          <div class="fg"><label>مدة الفيديو بالثواني</label><input id="vdur" type="number" min="1" placeholder="تُقرأ تلقائياً من الملف"/></div>
+        </div>
+        <button class="btn bp bfl" style="padding:12px;font-size:13px" id="upBtn" onclick="uploadVid()">&#x1F4E4; حفظ الفيديو</button>
+        <div id="vMsg"></div>
+      </div>
+    </div>
+    <div class="cd">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <h3 style="margin:0">&#x1F4E6; الفيديوهات المرفوعة</h3>
+        <span id="vCnt" class="bdg b-p">0</span>
+      </div>
+      <select id="vFilt" onchange="rVids()" style="max-width:160px;font-size:11px;margin-bottom:10px">
+        <option value="">كل المراحل</option>
+        <option>أولى إعدادي</option><option>ثانية إعدادي</option><option>ثالثة إعدادي</option>
+        <option>أولى ثانوي</option><option>ثانية ثانوي</option><option>ثالثة ثانوي</option>
+      </select>
+      <div id="vList"></div>
+    </div>
+    <div class="cd" style="margin-top:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <h3 style="margin:0">📚 إدارة مواد المراحل</h3>
+        <button class="btn bp bsm" type="button" onclick="addManagedSubject()">+ إضافة مادة</button>
+      </div>
+      <div class="fg" style="margin-top:10px"><label>المرحلة الدراسية</label>
+        <select id="subMgrStage" onchange="loadSubjectManager()"><option>أولى إعدادي</option><option>ثانية إعدادي</option><option>ثالثة إعدادي</option><option>أولى ثانوي</option><option>ثانية ثانوي</option><option>ثالثة ثانوي</option></select>
+      </div>
+      <div id="subjectManagerList" style="margin-top:8px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- EXAMS -->
+<div id="p-exams" class="page">
+  <div class="g2" style="gap:18px;align-items:start">
+    <div>
+      <div class="cd" style="margin-bottom:14px">
+        <h3>&#x1F4DD; بيانات الامتحان</h3>
+        <div class="fg"><label>اسم الامتحان</label><input id="en" placeholder="امتحان درس المعادلات"/></div>
+        <div class="g2" style="gap:9px">
+          <div class="fg"><label>المرحلة</label>
+            <select id="estg" onchange="loadExamSubjects();fillVidSel()"><option value="">— اختر —</option>
+              <option>أولى إعدادي</option><option>ثانية إعدادي</option><option>ثالثة إعدادي</option>
+              <option>أولى ثانوي</option><option>ثانية ثانوي</option><option>ثالثة ثانوي</option>
+            </select>
+          </div>
+          <div class="fg"><label>مدة الامتحان بالدقائق (من 5 إلى 180)</label><input id="etm" type="number" value="30" min="5"/></div>
+        </div>
+        <div class="g2" style="gap:9px">
+          <div class="fg"><label>المادة</label><select id="esubject" onchange="fillVidSel()"><option value="">اختر المرحلة أولاً</option></select></div>
+          <div class="fg"><label>الشهر / القسم</label><input id="emonth" type="month"/></div>
+          <div class="fg"><label>الترتيب داخل المادة والشهر</label><input id="eorder" type="number" min="0" value="0"/></div>
+          <div class="fg"><label>ربط بفيديو</label><select id="evl"><option value="">بدون ربط</option></select></div>
+        </div>
+      </div>
+      <div class="cd">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div style="font-family:'Tajawal',sans-serif;font-weight:900;font-size:14px">&#x1F9E9; الأسئلة</div>
+          <button class="btn bp bsm" onclick="addQ()">+ سؤال</button>
+        </div>
+        <div id="qList"></div>
+        <div id="qEmpty" style="text-align:center;padding:18px;color:var(--mu2);font-size:12px">اضغط "+ سؤال" للبدء — أضف أي عدد من الأسئلة</div>
+        <button class="btn bgo bfl" style="margin-top:12px;padding:11px" id="saveExamBtn" onclick="saveExam()">&#x1F4BE; حفظ الامتحان</button>
+        <div id="eMsg"></div>
+      </div>
+    </div>
+    <div class="cd"><h3>&#x1F4DA; الامتحانات المحفوظة</h3><div id="examList"></div></div>
+  </div>
+</div>
+
+<!-- QA -->
+<div id="p-qa" class="page">
+  <div class="g2" style="gap:16px">
+    <div>
+      <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
+        <button class="btn bgh bsm" id="qaBtn-all" onclick="fQA('all')">&#x1F5C2; الكل</button>
+        <button class="btn bgh bsm" id="qaBtn-new" onclick="fQA('new')">&#x1F534; بدون رد</button>
+        <button class="btn bgh bsm" id="qaBtn-done" onclick="fQA('done')">&#x2705; مُجاب</button>
+      </div>
+      <div id="qaList" style="max-height:72vh;overflow-y:auto;padding-left:2px"></div>
+    </div>
+    <div class="cd" id="repPanel" style="display:none">
+      <h3>&#x1F4AC; الرد على السؤال</h3>
+      <!-- معاينة سؤال الطالب -->
+      <div id="qPrev" style="background:var(--bg);border-radius:10px;padding:12px;margin-bottom:14px;border:1px solid var(--bd);font-size:12px"></div>
+      <div id="qaConversation" style="max-height:320px;overflow:auto;margin-bottom:12px"></div>
+      <!-- الرد -->
+      <div class="fg"><label>الرد النصي</label><textarea id="rTxt" rows="4" placeholder="اكتب ردك هنا..."></textarea></div>
+      <div class="fg">
+        <label>&#x1F4F7; صورة مع الرد (اختياري)</label>
+        <input type="file" id="rImg" accept="image/*" style="padding:8px"/>
+      </div>
+      <div class="fg">
+        <label>&#x1F3B5; ملف صوتي مع الرد — يُرسل كاملاً بدون ضغط</label>
+        <input type="file" id="rAud" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac" style="padding:8px"/>
+        <div id="rAudInfo" style="color:var(--mu2);font-size:10px;margin-top:4px"></div>
+      </div>
+      <div class="fg"><label>📎 مرفق إضافي (صورة أو PDF أو صوت، حتى 8MB)</label><input type="file" id="rFile" accept="image/jpeg,image/png,image/webp,application/pdf,audio/*" style="padding:8px"/></div>
+      <button class="btn bgr bfl" style="padding:11px" onclick="sendRep()">إرسال الرد &#x1F4E8;</button>
+      <div id="rMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- OFFERS -->
+<div id="p-offers" class="page">
+  <div class="g2" style="gap:16px">
+    <div class="cd">
+      <h3>&#x2795; عرض جديد</h3>
+      <div class="fg"><label>عنوان العرض</label><input id="ot" placeholder="خصم 20% لأول اشتراك"/></div>
+      <div class="fg"><label>تفاصيل</label><textarea id="od" rows="2"></textarea></div>
+      <div class="g2" style="gap:8px">
+        <div class="fg"><label>ساري حتى</label><input id="ou" type="date"/></div>
+        <div class="fg"><label>خصم %</label><input id="odc" type="number" placeholder="0"/></div>
+      </div>
+      <button class="btn bgo bfl" onclick="addOffer()">إضافة &#x1F381;</button>
+    </div>
+    <div class="cd"><h3>&#x1F381; العروض الحالية</h3><div id="oList"></div></div>
+  </div>
+</div>
+
+<!-- CFG -->
+<div id="p-cfg" class="page">
+  <div class="cd" style="max-width:450px">
+    <h3>&#x2699;&#xFE0F; إعدادات المنصة</h3>
+    <div class="fg"><label>رقم فودافون كاش</label><input id="svf" placeholder="01099999999"/></div>
+    <div class="fg"><label>سعر الاشتراك (جنيه)</label><input id="spr" type="number" placeholder="150"/></div>
+    <div class="fg"><label>كلمة مرور جديدة (فارغة = لا تغيير)</label><input type="password" id="snp" placeholder="&#x2022;&#x2022;&#x2022;&#x2022;"/></div>
+    <button class="btn bp" onclick="svCfg()">حفظ &#x2705;</button>
+    <div id="cfgMsg"></div>
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)">
+      <div style="color:var(--re);font-weight:900;font-size:12px;margin-bottom:8px">&#x26A0; منطقة خطر</div>
+      <button class="btn bre bsm" onclick="if(confirm('مسح كل البيانات نهائياً؟'))resetAll()">&#x1F5D1; مسح الكل</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /SH -->
+
+<script src="/api.js"></script>
+<script>
+// API CONFIG
+// ════════════════════════════════════════════════
+// API CONFIG
+// ════════════════════════════════════════════════
+// Set window.ALBDA3_API_BASE before this script only when the API is hosted on another origin.
+const API = (window.ALBDA3_API_BASE || '/api').replace(/\/$/, '');
+
+let STAFF_ACCESS = { loaded:false, legacySuperAdmin:true, permissions:[] };
+const STAFF_NAV_PERMISSION = { dash:'analytics.view', pays:'payments.review', stus:'students.view', grades:'reports.view', devices:'devices.manage', videos:'content.manage', exams:'exams.manage', qa:'messaging.manage', editreqs:'students.manage_requests', offers:'offers.manage', cfg:'system.view' };
+function staffCan(permission){return STAFF_ACCESS.legacySuperAdmin || STAFF_ACCESS.permissions.includes('*') || STAFF_ACCESS.permissions.includes(permission);}
+function applyStaffNavigation(){document.querySelectorAll('#navTabs [data-pg]').forEach(el=>{const page=el.dataset.pg,permission=STAFF_NAV_PERMISSION[page];if(permission)el.style.display=staffCan(permission)?'':'none';});const libraryLink=[...document.querySelectorAll('#navTabs a')].find(a=>a.getAttribute('href')==='library.html');if(libraryLink)libraryLink.style.display=staffCan('content.manage')?'':'none';}
+async function loadStaffAccess(){const data=await api('/auth/me');if(data.user?.role!=='admin')throw new Error('هذا الحساب ليس حساب مدرس');STAFF_ACCESS={loaded:true,legacySuperAdmin:data.legacySuperAdmin===true,permissions:Array.isArray(data.permissions)?data.permissions:[]};applyStaffNavigation();}
+
+const TK = {
+  get:  () => sessionStorage.getItem('_adm_tk'),
+  set:  t  => sessionStorage.setItem('_adm_tk', t),
+  clr:  () => sessionStorage.removeItem('_adm_tk'),
+  hdrs: () => { const t=TK.get(); return t?{Authorization:'Bearer '+t}:{}; }
+};
+
+async function api(path, opts={}) {
+  return window.AlMbda3.request(path, opts, { base: API, token: TK.get() });
+}
+async function apiForm(path, form, method='POST') {
+  return window.AlMbda3.request(path, { method, body: form }, { base: API, token: TK.get() });
+}
+
+// ── Helpers ───────────────────────────────────────
+const $   = id => document.getElementById(id);
+const fv  = id => ($(id)||{}).value?.trim()||'';
+const CM  = new Date().toISOString().slice(0,7);
+const MN  = {'01':'يناير','02':'فبراير','03':'مارس','04':'أبريل','05':'مايو','06':'يونيو','07':'يوليو','08':'أغسطس','09':'سبتمبر','10':'أكتوبر','11':'نوفمبر','12':'ديسمبر'};
+const fmtM = m => { const[y,mo]=(m||'').split('-'); return (MN[mo]||mo||'')+' '+(y||''); };
+const fmtBytes = b => { if(!b)return''; if(b<1048576)return(b/1024).toFixed(0)+' KB'; if(b<1073741824)return(b/1048576).toFixed(1)+' MB'; return(b/1073741824).toFixed(2)+' GB'; };
+function sm(el,txt,t){if(el)el.innerHTML=`<div class="ms ${t}">${txt}</div>`;}
+function toast(txt,t='ok'){
+  const c=$('tc'),el=document.createElement('div');el.className='ti';
+  const cl={ok:'#0ea872',er:'#e5384a',in:'#3b7ff5'};
+  el.style.borderColor=(cl[t]||'#3b7ff5')+'40';
+  el.innerHTML=`<span style="color:${cl[t]||'#3b7ff5'}">${t==='ok'?'✅':t==='er'?'❌':'ℹ️'}</span>${txt}`;
+  c.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(-120%)';el.style.transition='.28s';setTimeout(()=>el.remove(),280);},4200);
+}
+function escH(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dlCSV(rows,fn){
+  const csv=rows.map(r=>r.map(x=>`"${String(x||'').replace(/"/g,'""')}`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}));
+  a.download=fn; a.click();
+}
+function rf(f){return new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(f);});}
+function mapStage(ar){const prep=ar.includes('إعدادي')||ar.includes('اعدادي');if(ar.includes('أولى'))return prep?'prep_1':'sec_1';if(ar.includes('ثانية')||ar.includes('ثاني'))return prep?'prep_2':'sec_2';return prep?'prep_3':'sec_3';}
+function stageLabel(s){const m={prep_1:'أولى إعدادي',prep_2:'ثانية إعدادي',prep_3:'ثالثة إعدادي',sec_1:'أولى ثانوي',sec_2:'ثانية ثانوي',sec_3:'ثالثة ثانوي'};return m[s]||s;}
+async function loadVideoSubjects(){
+  const stage=fv('vs'), select=$('vsubject');
+  select.innerHTML='<option value="">جاري تحميل المواد...</option>';
+  if(!stage){select.innerHTML='<option value="">اختر المرحلة أولاً</option>';return;}
+  try{
+    const data=await api('/subjects?stage='+encodeURIComponent(mapStage(stage)));
+    const rows=data.subjects||[];
+    select.innerHTML='<option value="">— اختر المادة —</option>'+rows.map(x=>`<option value="${escH(x.id)}">${escH(x.name)}</option>`).join('');
+    if(!rows.length) select.innerHTML='<option value="">لا توجد مواد — أضف مادة أولاً</option>';
+  }catch(e){select.innerHTML='<option value="">تعذر تحميل المواد</option>';toast(e.message,'er');}
+}
+async function loadExamSubjects(){
+  const stage=fv('estg'), select=$('esubject'); if(!select)return;
+  select.innerHTML='<option value="">بدون مادة</option>';
+  if(!stage)return;
+  try{const data=await api('/subjects?stage='+encodeURIComponent(mapStage(stage)));const rows=data.subjects||[];select.innerHTML='<option value="">بدون مادة</option>'+rows.map(x=>`<option value="${escH(x.id)}">${escH(x.name)}</option>`).join('');}
+  catch(e){select.innerHTML='<option value="">تعذر تحميل المواد</option>';}
+}
+
+async function loadSubjectManager(){
+  const box=$('subjectManagerList'); if(!box)return;
+  const stage=fv('subMgrStage'); box.textContent='جارٍ تحميل المواد...';
+  try{const d=await api('/subjects?stage='+encodeURIComponent(mapStage(stage))+'&includeInactive=true');const rows=d.subjects||[];
+    if(!rows.length){box.innerHTML='<div style="color:var(--mu2);font-size:12px">لا توجد مواد نشطة لهذه المرحلة</div>';return;}
+    box.innerHTML=rows.map(x=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;border:1px solid var(--bd);border-radius:9px;margin-bottom:6px"><strong style="font-size:12px">${escH(x.name)} ${x.active?'':'(موقوفة)'}</strong><div style="display:flex;gap:5px"><button class="btn bgh bsm" onclick="renameManagedSubject('${x.id}')">تعديل الاسم</button><button class="btn ${x.active?'bre':'bgo'} bsm" onclick="toggleManagedSubject('${x.id}',${!x.active})">${x.active?'إيقاف':'تفعيل'}</button></div></div>`).join('');
+  }catch(e){box.textContent=e.message;}
+}
+async function addManagedSubject(){const stage=fv('subMgrStage');if(!stage){toast('اختر المرحلة','er');return;}const name=prompt('اسم المادة الجديدة:');if(!name||!name.trim())return;try{await api('/subjects/admin',{method:'POST',body:JSON.stringify({stage:mapStage(stage),name:name.trim()})});await loadSubjectManager();if(fv('vs')===stage)loadVideoSubjects();if(fv('estg')===stage)loadExamSubjects();toast('تمت إضافة المادة','ok');}catch(e){toast(e.message,'er');}}
+async function renameManagedSubject(id){const name=prompt('اكتب الاسم الجديد للمادة:');if(!name||!name.trim())return;try{await api('/subjects/admin/'+id,{method:'PUT',body:JSON.stringify({name:name.trim()})});await loadSubjectManager();toast('تم تعديل اسم المادة','ok');}catch(e){toast(e.message,'er');}}
+async function toggleManagedSubject(id,active){if(!confirm(active?'تفعيل المادة مرة أخرى؟':'إيقاف المادة عن الاختيار في المحتوى الجديد؟ المحتوى السابق لن يُحذف.'))return;try{await api('/subjects/admin/'+id,{method:'PUT',body:JSON.stringify({active})});await loadSubjectManager();toast(active?'تم تفعيل المادة':'تم إيقاف المادة','ok');}catch(e){toast(e.message,'er');}}
+
+async function addVideoSubject(){
+  const stage=fv('vs'); if(!stage){toast('اختر المرحلة أولاً','er');return;}
+  const name=prompt('اكتب اسم المادة الجديدة لهذه المرحلة:');
+  if(!name||!name.trim())return;
+  try{await api('/subjects/admin',{method:'POST',body:JSON.stringify({stage:mapStage(stage),name:name.trim()})});await loadVideoSubjects();toast('تمت إضافة المادة','ok');}
+  catch(e){toast(e.message,'er');}
+}
+
+// ════════════════════════════════════════════════
+// AUTH
+// ════════════════════════════════════════════════
+async function aLg(){
+  const em=fv('au'), pw=fv('ap');
+  sm($('aLM'),'⏳ جاري الدخول...','in');
+  try {
+    const d = await api('/auth/login',{method:'POST',body:JSON.stringify({email:em,password:pw,deviceId:'admin-device'})});
+    if(d.user?.role!=='admin'){sm($('aLM'),'هذا الحساب ليس حساب مدرس','er');return;}
+    TK.set(d.token);
+    await loadStaffAccess();
+    showD();
+  } catch(e){ sm($('aLM'),e.message,'er'); }
+}
+function aLo(){if(TK.get())api('/auth/logout',{method:'POST'}).catch(()=>{});TK.clr();STAFF_ACCESS={loaded:false,legacySuperAdmin:false,permissions:[]};$('SH').style.display='none';$('LP').style.display='grid';}
+function showD(){$('LP').style.display='none';$('SH').style.display='block';applyStaffNavigation();const first=['dash','pays','stus','grades','devices','videos','exams','qa','editreqs','offers','cfg'].find(page=>!STAFF_NAV_PERMISSION[page]||staffCan(STAFF_NAV_PERMISSION[page]));if(first)go(first);else toast('الحساب لا يملك صلاحية لعرض أقسام لوحة التحكم','er');startPolling();}
+
+// Auto-login if token exists
+(async()=>{
+  if(TK.get()){
+    try{ await loadStaffAccess(); showD();return; }catch{}
+    TK.clr();
+  }
+})();
+
+// ════════════════════════════════════════════════
+// NAV
+// ════════════════════════════════════════════════
+function go(p){
+  const required=STAFF_NAV_PERMISSION[p];if(required&&!staffCan(required)){toast('ليس لديك صلاحية لفتح هذا القسم','er');return;}
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(x=>x.classList.remove('active'));
+  $('p-'+p)?.classList.add('active');
+  document.querySelector(`[data-pg="${p}"]`)?.classList.add('active');
+  const map={
+    dash:    rDash,
+    pays:    rPays,
+    stus:    rStus,
+    grades:  rGrades,
+    devices: rDevices,
+    editreqs:rEditReqs,
+    videos:  ()=>{rVids();fillVidSel();loadSubjectManager();},
+    exams:   ()=>{rExams();fillVidSel();},
+    qa:      ()=>rQA('all'),
+    offers:  rOffers,
+    cfg:     rCfg,
+  };
+  (map[p]||(() => {}))();
+}
+
+// ── Badges ────────────────────────────────────────
+async function updBadges(){
+  try{
+    const d = await api('/admin/analytics');
+    const setB=(id,n)=>{const el=$(id);if(!el)return;el.textContent=n;el.className='nb'+(n>0?' on':'');};
+    setB('nb-pays', d.pendingPayments||0);
+    setB('nb-qa',   d.pendingQA||0);
+    setB('nb-dev',  d.pendingDevices||0);
+  }catch{}
+}
+
+// ── Polling every 15s ─────────────────────────────
+function startPolling(){
+  updBadges();
+  setInterval(()=>{ updBadges(); refreshActive(); }, 15000);
+}
+function refreshActive(){
+  if($('p-dash')?.classList.contains('active'))    rDash();
+  if($('p-pays')?.classList.contains('active'))    rPays();
+  if($('p-qa')?.classList.contains('active'))      rQA(_qaF);
+  if($('p-devices')?.classList.contains('active')) rDevices();
+}
+
+// ════════════════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════════════════
+async function rDash(){
+  try{
+    const d = await api('/admin/analytics');
+    $('stCards').innerHTML=[
+      {i:'👥',n:d.totalStudents,  l:'إجمالي الطلاب',   c:'#3b7ff5'},
+      {i:'✅',n:d.paidThisMonth,  l:'مشتركون الشهر',   c:'#0ea872'},
+      {i:'⏳',n:d.pendingPayments,l:'دفع معلق',         c:'#f0a500'},
+      {i:'🎬',n:d.totalVideos,    l:'فيديو مرفوع',      c:'#7c5ce8'},
+    ].map(x=>`<div class="stat"><div class="stat-ic" style="background:${x.c}18;color:${x.c}">${x.i}</div>
+      <div><div class="stat-n" style="color:${x.c}">${x.n||0}</div><div class="stat-l">${x.l}</div></div></div>`).join('');
+  }catch{}
+
+  // Recent payments
+  try{
+    const d = await api('/payments/admin/all?status=pending');
+    const ps = (d.payments||[]).slice(0,6);
+    $('rPays').innerHTML = ps.length ? ps.map(p=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd)">
+        <div><div style="font-weight:700;font-size:12px">${escH(p.userName||'—')}</div>
+          <div style="color:var(--mu2);font-size:10px">${escH(p.phone||'')} • ${fmtM(p.month)}</div></div>
+        <span class="bdg b-gold">⏳ معلق</span>
+      </div>`).join('') : '<div style="color:var(--mu2);font-size:12px;padding:8px">لا توجد طلبات معلقة</div>';
+  }catch{}
+
+  // Pending Q&A
+  try{
+    const d = await api('/qa/admin/all?status=pending');
+    const qs = (d.questions||[]).slice(0,6);
+    $('rQAs').innerHTML = qs.length ? qs.map(q=>`
+      <div style="padding:8px 0;border-bottom:1px solid var(--bd);cursor:pointer" onclick="go('qa')">
+        <div style="font-weight:700;font-size:12px">${escH(q.userName||'—')}: ${escH((q.text||'').slice(0,50)||'[ملف]')}</div>
+        <div style="color:var(--mu2);font-size:10px">${new Date(q.createdAt).toLocaleDateString('ar-EG')}</div>
+      </div>`).join('') : '<div style="color:var(--mu2);font-size:12px;padding:8px">✅ لا يوجد بدون رد</div>';
+  }catch{}
+}
+
+// ════════════════════════════════════════════════
+// PAYMENTS
+// ════════════════════════════════════════════════
+async function rPays(){
+  const ft=$('pyFt').value, q=($('pyQ').value||'').toLowerCase();
+  const bx=$('pTbl');
+  bx.innerHTML='<div style="text-align:center;padding:20px;color:var(--mu2)">⏳ جاري التحميل...</div>';
+  try{
+    const status = ft==='all' ? '' : ft;
+    const d = await api('/payments/admin/all'+(status?'?status='+status:''));
+    let ps = d.payments||[];
+    if(q) ps=ps.filter(p=>(p.userName||'').toLowerCase().includes(q)||(p.phone||'').includes(q));
+    $('pyCnt').textContent=ps.length+' طلب';
+    if(!ps.length){bx.innerHTML='<div style="text-align:center;padding:24px;color:var(--mu2)">لا توجد طلبات</div>';return;}
+    bx.innerHTML=`<table class="tbl"><thead><tr>
+      <th>الطالب</th><th>الهاتف</th><th>الشهر</th><th>المرحلة</th><th>الإثبات</th><th>الحالة</th><th>إجراءات</th>
+    </tr></thead><tbody>`+ps.map(p=>`<tr>
+      <td style="font-weight:700">${escH(p.userName||'—')}</td>
+      <td>${escH(p.userPhone||p.phone||'—')}</td>
+      <td>${fmtM(p.month)}</td>
+      <td>${stageLabel(p.userStage)||'—'}</td>
+      <td>${p.receiptUrl?`<img src="${p.receiptUrl}" class="img-pr" onclick="window.open('${p.receiptUrl}')" title="تكبير"/>`:' —'}</td>
+      <td><span class="bdg ${p.status==='accepted'?'b-g':p.status==='rejected'?'b-r':'b-gold'}">
+        ${p.status==='accepted'?'✅ مقبول':p.status==='rejected'?'❌ مرفوض':'⏳ معلق'}</span></td>
+      <td><div style="display:flex;gap:3px;justify-content:center">
+        ${p.status==='pending'?`
+          <button class="btn bgr bsm" onclick="accP('${p.id}')">✅ قبول</button>
+          <button class="btn bre bsm" onclick="rejP('${p.id}')">❌ رفض</button>`:''}
+      </div></td>
+    </tr>`).join('')+'</tbody></table>';
+  }catch(e){bx.innerHTML=`<div style="text-align:center;padding:24px;color:var(--re)">${escH(e.message)}</div>`;}
+}
+async function accP(id){
+  try{ await api('/payments/admin/'+id+'/accept',{method:'POST'}); rPays(); updBadges(); toast('✅ تم قبول الدفع وتفعيل الاشتراك','ok'); }
+  catch(e){ toast(e.message,'er'); }
+}
+async function rejP(id){
+  const note=prompt('سبب الرفض (اختياري)')||'';
+  try{ await api('/payments/admin/'+id+'/reject',{method:'POST',body:JSON.stringify({note})}); rPays(); updBadges(); toast('تم رفض الطلب','ok'); }
+  catch(e){ toast(e.message,'er'); }
+}
+
+// ════════════════════════════════════════════════
+// STUDENTS
+// ════════════════════════════════════════════════
+async function rStus(){
+  const q=($('stQ').value||'').toLowerCase(), stg=$('stStg').value;
+  const bx=$('sTbl');
+  bx.innerHTML='<div style="text-align:center;padding:20px;color:var(--mu2)">⏳</div>';
+  try{
+    const stage = stg ? mapStage(stg) : '';
+    const d = await api('/admin/users'+(stage?'?stage='+stage:''));
+    let us = d.users||[];
+    if(q) us=us.filter(u=>(u.name||'').toLowerCase().includes(q)||(u.phone||'').includes(q));
+    if(!us.length){bx.innerHTML='<div style="text-align:center;padding:24px;color:var(--mu2)">لا يوجد طلاب</div>';return;}
+    bx.innerHTML=`<table class="tbl"><thead><tr>
+      <th>الاسم</th><th>الهاتف</th><th>البريد</th><th>المرحلة</th><th>الاشتراك</th><th>التسجيل</th><th>إجراءات</th>
+    </tr></thead><tbody>`+us.map(u=>`<tr>
+      <td style="font-weight:700">${escH(u.name||'—')}</td>
+      <td>${escH(u.phone||'—')}</td>
+      <td style="font-size:10px;color:var(--mu2)">${escH(u.email||'—')}</td>
+      <td>${stageLabel(u.stage)||'—'}</td>
+      <td><span class="bdg ${u.isPaid?'b-g':'b-gray'}">${u.isPaid?'✅ مشترك':'غير مشترك'}</span></td>
+      <td style="color:var(--mu2);font-size:10px">${new Date(u.joinedAt).toLocaleDateString('ar-EG')}</td>
+      <td><div style="display:flex;gap:3px;justify-content:center">
+        <button class="btn bgh bsm" onclick="togSub('${u.id}','${u.paidMonth}')">${u.isPaid?'إلغاء':'تفعيل'}</button>
+        <button class="btn bre bsm" onclick="delU('${u.id}')">🗑</button>
+      </div></td>
+    </tr>`).join('')+'</tbody></table>';
+  }catch(e){bx.innerHTML=`<div style="text-align:center;padding:24px;color:var(--re)">${escH(e.message)}</div>`;}
+}
+async function togSub(uid, curMonth){
+  const newMonth = curMonth===CM ? null : CM;
+  try{ await api('/admin/users/'+uid+'/subscription',{method:'PUT',body:JSON.stringify({paidMonth:newMonth})}); rStus(); toast('تم تحديث الاشتراك','ok'); }
+  catch(e){ toast(e.message,'er'); }
+}
+async function delU(uid){
+  if(!confirm('حذف نهائي؟'))return;
+  try{ await api('/admin/users/'+uid,{method:'DELETE'}); rStus(); toast('تم الحذف','ok'); }
+  catch(e){ toast(e.message,'er'); }
+}
+async function expAllScores(){
+  try{
+    const [ud, rd] = await Promise.all([api('/admin/users'), api('/exams/admin/results')]);
+    const examMap={};
+    (await api('/exams/admin/results')).results.forEach(r=>{}); // just use results directly
+    const rows=[['الطالب','الهاتف','المرحلة','الامتحان','الدرجة','من','%','الحالة','التاريخ']];
+    rd.results.forEach(r=>{
+      const u=(ud.users||[]).find(x=>x.id===r.userId);
+      rows.push([u?.name||r.userId,u?.phone||'—',stageLabel(u?.stage),'امتحان',r.score,r.totalPts,r.pct+'%',r.passed?'ناجح':'راسب',new Date(r.takenAt).toLocaleDateString('ar-EG')]);
+    });
+    if(rows.length<=1){toast('لا توجد درجات','er');return;}
+    dlCSV(rows,'جميع_الدرجات.csv'); toast('تم التصدير ✅','ok');
+  }catch(e){toast(e.message,'er');}
+}
+
+// ════════════════════════════════════════════════
+// GRADES
+// ════════════════════════════════════════════════
+async function rGrades(){
+  loadExamReportSummary();
+  loadStudentProgress();
+  loadActivityAnalytics();
+  const bx=$('gTbl');
+  bx.innerHTML='<div style="text-align:center;padding:20px;color:var(--mu2)">⏳</div>';
+  try{
+    const examId=$('grExam')?.value||'';
+    const d  = await api('/exams/admin/results'+(examId?'?examId='+examId:''));
+    const rows = d.results||[];
+    if(!rows.length){bx.innerHTML='<div style="text-align:center;padding:24px;color:var(--mu2)">لا توجد درجات</div>';return;}
+    let tp=0,tw=0,ts=0,tf=0;
+    rows.forEach(r=>{tp++;ts+=r.score;tf+=r.totalPts;if(r.passed)tw++;});
+    const avg=tf?Math.round(ts/tf*100):0;
+    const gs=$('gradeStats');
+    if(gs) gs.innerHTML=[
+      {l:'إجمالي',v:tp,c:'var(--p)',bg:'var(--pg)'},
+      {l:'ناجح',v:tw,c:'var(--gr)',bg:'#0ea87210'},
+      {l:'راسب',v:tp-tw,c:'var(--re)',bg:'#e5384a10'},
+      {l:'المتوسط',v:avg+'%',c:'var(--g)',bg:'var(--gg)'},
+    ].map(x=>`<div class="gstat-item" style="background:${x.bg}"><div style="font-weight:900;font-size:18px;color:${x.c}">${x.v}</div><div style="color:var(--mu2);font-size:10px">${x.l}</div></div>`).join('');
+    bx.innerHTML=`<table class="tbl"><thead><tr>
+      <th>الطالب</th><th>المرحلة</th><th>الامتحان</th><th>الدرجة</th><th>من</th><th>%</th><th>الحالة</th><th>التاريخ</th>
+    </tr></thead><tbody>`+rows.map(r=>`<tr>
+      <td style="font-weight:700">${escH(r.userName||r.userId)}</td>
+      <td>${stageLabel(r.userStage)||'—'}</td>
+      <td>${r.examId}</td>
+      <td style="font-weight:900;color:${r.passed?'var(--gr)':'var(--re)'}">${r.score}</td>
+      <td>${r.totalPts}</td>
+      <td><div style="font-weight:700">${r.pct}%</div>
+        <div style="height:4px;background:var(--bd);border-radius:2px;min-width:50px;overflow:hidden;margin-top:2px">
+          <div style="height:100%;background:${r.passed?'var(--gr)':'var(--re)'};width:${r.pct}%;border-radius:2px"></div></div></td>
+      <td><span class="bdg ${r.passed?'b-g':'b-r'}">${r.passed?'✅ ناجح':'❌ راسب'}</span></td>
+      <td style="color:var(--mu2);font-size:10px">${new Date(r.takenAt).toLocaleDateString('ar-EG')}</td>
+    </tr>`).join('')+'</tbody></table>';
+  }catch(e){bx.innerHTML=`<div style="text-align:center;padding:24px;color:var(--re)">${escH(e.message)}</div>`;}
+}
+async function loadExamReportSummary(){
+  const box=$('examReportSummary');
+  if(!box)return;
+  box.innerHTML='جاري تحميل ملخص الأداء...';
+  try{
+    const selectedStage=$('grStg')?.value||'';
+    const stage=selectedStage?mapStage(selectedStage):'';
+    const query=stage?'?stage='+encodeURIComponent(stage):'';
+    const data=await api('/exams/admin/reports/summary'+query);
+    const rows=data.exams||[];
+    if(!rows.length){box.innerHTML='لا توجد محاولات امتحانات لعرض ملخصها حالياً.';return;}
+    box.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <span class="bdg b-pu">المحاولات: ${Number(data.totals?.attemptsCount||0)}</span>
+      <span class="bdg b-g">الناجحة: ${Number(data.totals?.passedCount||0)}</span>
+      <span class="bdg b-pu">مشاركات الطلاب عبر الامتحانات: ${Number(data.totals?.studentExamParticipations||0)}</span>
+    </div><table class="tbl"><thead><tr><th>الامتحان</th><th>المرحلة</th><th>المحاولات</th><th>الطلاب</th><th>متوسط النسبة</th><th>نسبة النجاح</th><th>أعلى نسبة</th></tr></thead><tbody>
+    ${rows.map(row=>`<tr><td>${escH(row.examTitle)}</td><td>${stageLabel(row.stage)}</td><td>${row.attemptsCount}</td><td>${row.studentsCount}</td><td>${row.averagePct}%</td><td>${row.passRate}%</td><td>${row.highestPct}%</td></tr>`).join('')}
+    </tbody></table>`;
+  }catch(error){box.innerHTML=`<span style="color:var(--re)">${escH(error.message||'تعذر تحميل التقرير')}</span>`;}
+}
+async function loadStudentProgress(page=1){
+  const box=$('studentProgressReport'); if(!box)return;
+  box.innerHTML='جاري تحميل تقدم الطلاب...';
+  try{
+    const selected=$('grStg')?.value||''; const stage=selected?mapStage(selected):'';
+    const qs=new URLSearchParams({page:String(page),pageSize:'30'}); if(stage)qs.set('stage',stage);
+    const data=await api('/videos/admin/progress?'+qs.toString()); const rows=data.students||[];
+    if(!rows.length){box.innerHTML='لا توجد بيانات طلاب أو فيديوهات منشورة لهذه المرحلة.';return;}
+    box.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="bdg b-pu">الطلاب: ${Number(data.total||0)}</span><span class="bdg b-p">الصفحة ${data.page} من ${Math.max(1,data.totalPages||1)}</span></div>
+      <table class="tbl"><thead><tr><th>الطالب</th><th>المرحلة</th><th>الفيديوهات</th><th>مكتمل</th><th>قيد المشاهدة</th><th>لم يبدأ</th><th>التقدم</th><th>آخر نشاط</th><th>التفاصيل</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td style="font-weight:700">${escH(r.name)}</td><td>${stageLabel(r.stage)}</td><td>${r.totalVideos}</td><td style="color:var(--gr)">${r.completedVideos}</td><td>${r.inProgressVideos}</td><td>${r.notStartedVideos}</td><td><div style="min-width:85px;font-weight:900">${r.progressPercent}%</div><div style="height:5px;background:var(--bd);border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.max(0,Math.min(100,r.progressPercent))}%;background:var(--gr)"></div></div></td><td>${r.lastActivityAt?new Date(r.lastActivityAt).toLocaleDateString('ar-EG'):'—'}</td><td><button class="btn bgh bsm" onclick="viewStudentProgress('${encodeURIComponent(r.id)}')">عرض</button></td></tr>`).join('')}
+      </tbody></table>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:12px"><button class="btn bgh bsm" ${data.page<=1?'disabled':''} onclick="loadStudentProgress(${Math.max(1,data.page-1)})">السابق</button><button class="btn bgh bsm" ${data.page>=data.totalPages?'disabled':''} onclick="loadStudentProgress(${Math.min(data.totalPages||1,data.page+1)})">التالي</button></div>`;
+  }catch(e){box.innerHTML=`<span style="color:var(--re)">${escH(e.message||'تعذر تحميل التقرير')}</span>`;}
+}
+async function loadActivityAnalytics(){
+  const box=$('activityAnalytics'); if(!box)return;
+  box.innerHTML='جاري تحميل التحليلات...';
+  try{
+    const days=Number($('activityDays')?.value||30);
+    const selected=$('grStg')?.value||''; const stage=selected?mapStage(selected):'';
+    const qs=new URLSearchParams({days:String(days)}); if(stage)qs.set('stage',stage);
+    const d=await api('/admin/activity-analytics?'+qs.toString()); const t=d.totals||{};
+    const cards=[['إجمالي الطلاب',t.students||0],['نشطون خلال الفترة',t.activeStudents||0],['غير نشطين لأكثر من 7 أيام',t.inactiveStudents||0],['مرات تسجيل الدخول',t.logins||0],['دقائق مشاهدة الفيديو',t.videoMinutes||0],['محاولات الامتحانات',t.examAttempts||0],['متوسط نتائج الامتحانات',t.averageExamPct==null?'—':t.averageExamPct+'%'],['معدل النشاط',Number(t.activityRate||0)+'%']];
+    const daily=d.daily||[], max=Math.max(1,...daily.map(x=>x.logins+x.videoSessions+x.examAttempts));
+    box.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-bottom:14px">${cards.map(([label,value])=>`<div style="background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:10px"><div style="font-size:19px;font-weight:900;color:var(--tx)">${escH(String(value))}</div><div style="font-size:10px;color:var(--mu2)">${escH(label)}</div></div>`).join('')}</div>
+    <h4 style="margin:8px 0">النشاط اليومي</h4><div style="display:flex;align-items:end;gap:3px;height:115px;padding:8px 4px;border-bottom:1px solid var(--bd);overflow-x:auto">${daily.map(x=>{const total=x.logins+x.videoSessions+x.examAttempts;const h=Math.max(3,Math.round(total/max*85));return `<div title="${escH(x.date)} · دخول ${x.logins} · فيديو ${x.videoSessions} · امتحانات ${x.examAttempts}" style="min-width:9px;flex:1;height:${h}px;background:var(--g);border-radius:4px 4px 0 0;opacity:.85"></div>`}).join('')}</div><div style="display:flex;justify-content:space-between;color:var(--mu2);font-size:10px;margin:4px 0 14px"><span>${daily[0]?.date||''}</span><span>${daily[daily.length-1]?.date||''}</span></div>
+    <h4 style="margin:8px 0">الأكثر نشاطاً</h4><div style="overflow:auto"><table class="tbl"><thead><tr><th>الترتيب</th><th>الطالب</th><th>المرحلة</th><th>الدخول</th><th>دقائق الفيديو</th><th>محاولات الامتحان</th><th>متوسط الدرجات</th><th>آخر نشاط</th></tr></thead><tbody>${(d.ranking||[]).map(x=>`<tr><td>${x.rank}</td><td>${escH(x.name)}</td><td>${stageLabel(x.stage)}</td><td>${x.logins}</td><td>${x.videoMinutes}</td><td>${x.examAttempts}</td><td>${x.averageExamPct==null?'—':x.averageExamPct+'%'}</td><td>${x.lastActivityAt?new Date(x.lastActivityAt).toLocaleDateString('ar-EG'):'—'}</td></tr>`).join('')||'<tr><td colspan="8">لا توجد نشاطات مسجلة في هذه الفترة.</td></tr>'}</tbody></table></div>
+    <h4 style="margin:14px 0 8px">طلاب يحتاجون إلى متابعة — لا نشاط خلال آخر 7 أيام</h4><div style="overflow:auto"><table class="tbl"><thead><tr><th>الطالب</th><th>المرحلة</th><th>آخر نشاط</th><th>أيام دون نشاط</th><th>دقائق مشاهدة بالفترة</th><th>محاولات الامتحان</th></tr></thead><tbody>${(d.inactive||[]).map(x=>`<tr><td>${escH(x.name)}</td><td>${stageLabel(x.stage)}</td><td>${x.lastActivityAt?new Date(x.lastActivityAt).toLocaleString('ar-EG'):'لم يسجل نشاطاً'}</td><td>${x.daysSinceActivity==null?'—':x.daysSinceActivity}</td><td>${x.videoMinutes}</td><td>${x.examAttempts}</td></tr>`).join('')||'<tr><td colspan="6">لا توجد حالات حالياً.</td></tr>'}</tbody></table></div>`;
+  }catch(e){box.innerHTML=`<span style="color:var(--re)">${escH(e.message||'تعذر تحميل التحليلات')}</span>`;}
+}
+
+async function viewStudentProgress(encodedId){
+  const box=$('studentProgressDetail'); if(!box)return;
+  box.innerHTML='جاري تحميل التفاصيل...';
+  try{
+    const id=decodeURIComponent(encodedId); const data=await api('/videos/admin/progress/'+encodeURIComponent(id));
+    const x=data.summary||{};
+    box.innerHTML=`<div style="background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:14px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${escH(data.student?.name||'الطالب')}</strong><span class="bdg b-g">التقدم ${x.progressPercent||0}%</span></div><div style="color:var(--mu2);font-size:11px;margin:5px 0 12px">${x.completedVideos||0} مكتمل من ${x.totalVideos||0} فيديو</div>
+      <table class="tbl"><thead><tr><th>الدرس</th><th>المادة</th><th>الشهر</th><th>المشاهدة</th><th>الحالة</th><th>آخر نشاط</th></tr></thead><tbody>${(data.lessons||[]).map(v=>`<tr><td>${escH(v.title)}</td><td>${escH(v.subjectName||'—')}</td><td>${escH(v.month||'—')}</td><td>${v.duration?Math.round((v.watchedSecs||0)/v.duration*100)+'%':'—'}</td><td><span class="bdg ${v.status==='completed'?'b-g':v.status==='in_progress'?'b-gold':'b-gray'}">${v.status==='completed'?'مكتمل':v.status==='in_progress'?'قيد المشاهدة':'لم يبدأ'}</span></td><td>${v.lastWatchAt?new Date(v.lastWatchAt).toLocaleDateString('ar-EG'):'—'}</td></tr>`).join('')}</tbody></table></div>`;
+    await appendTeacherActivity(id,box);
+  }catch(e){box.innerHTML=`<span style="color:var(--re)">${escH(e.message||'تعذر تحميل التفاصيل')}</span>`;}
+}
+
+async function appendTeacherActivity(studentId,box){
+  try{
+    const d=await api('/auth/admin/students/'+encodeURIComponent(studentId)+'/activity');
+    const date=v=>v?new Date(v).toLocaleString('ar-EG'):'—';
+    const events=(d.events||[]).map(e=>({at:e.occurredAt,label:({login:'دخول المنصة',logout:'تسجيل الخروج',video_started:'بدء مشاهدة فيديو',video_completed:'إكمال فيديو',exam_started:'بدء امتحان',exam_submitted:'تسليم امتحان'})[e.eventType]||e.eventType,detail:e.entityTitle||''}));
+    const videos=(d.videoSessions||[]).map(v=>({at:v.startedAt,label:'جلسة مشاهدة فيديو',detail:`${escH(v.videoTitle)} · ${Math.round((v.watchedSecs||0)/60)} دقيقة · آخر نشاط ${date(v.lastHeartbeatAt)}`}));
+    const exams=(d.examSessions||[]).map(x=>({at:x.startedAt,label:'جلسة امتحان',detail:`${escH(x.examTitle)} · ${x.status==='submitted'?'تم التسليم':x.status==='expired'?'انتهى الوقت':'بدأ ولم يسلم'} · ${x.submittedAt?'التسليم '+date(x.submittedAt):'—'}`}));
+    const attempts=(d.examAttempts||[]).map(x=>({at:x.takenAt,label:`نتيجة امتحان — ${escH(x.examTitle)}`,detail:`المحاولة ${x.attemptNo} · ${x.score}/${x.totalPts} · ${x.pct}% · ${x.passed?'ناجح':'لم يجتز'}`}));
+    const rows=[...events,...videos,...exams,...attempts].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,250);
+    box.insertAdjacentHTML('beforeend',`<div style="margin-top:14px;background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:14px"><h3>السجل الزمني لنشاط الطالب</h3><p style="color:var(--mu2);font-size:11px">تسجيل تلقائي لدخول المنصة ومشاهدة الفيديوهات وجلسات ونتائج الامتحانات. لا يوجد تسجيل حضور يدوي.</p><table class="tbl"><thead><tr><th>الوقت</th><th>النشاط</th><th>التفاصيل</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${date(r.at)}</td><td>${escH(r.label)}</td><td>${escH(r.detail)}</td></tr>`).join('')||'<tr><td colspan="3">لا توجد أحداث مسجلة بعد.</td></tr>'}</tbody></table></div>`);
+  }catch(e){box.insertAdjacentHTML('beforeend',`<p style="color:var(--re)">تعذر تحميل السجل الزمني: ${escH(e.message||'')}</p>`)}
+}
+
+function expGrades(){toast('استخدم زر التصدير من صفحة الطلاب','in');}
+function clearGF(){$('grExam').value='';rGrades();}
+function populateGF(){}
+function addGrade(){toast('لإضافة درجة يدوياً، استخدم صفحة الامتحانات','in');}
+
+// ════════════════════════════════════════════════
+// DEVICES
+// ════════════════════════════════════════════════
+async function rDevices(){
+  const bx=$('devList');
+  bx.innerHTML='<div style="color:var(--mu2);text-align:center;padding:16px;font-size:12px">⏳</div>';
+  try{
+    const d = await api('/admin/devices?status=pending');
+    const reqs=d.devices||[];
+    if(!reqs.length){bx.innerHTML='<div style="color:var(--mu2);text-align:center;padding:16px;font-size:12px">لا توجد طلبات</div>';return;}
+    bx.innerHTML=reqs.map(r=>`
+      <div style="padding:12px;background:var(--s2);border-radius:10px;margin-bottom:8px;border:1px solid var(--g)18">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <div>
+            <div style="font-weight:700;font-size:12px">${escH(r.userName||'—')} <span class="bdg b-pu">${stageLabel(r.userStage)||''}</span></div>
+            <div style="color:var(--mu2);font-size:10px;margin-top:2px">الجهاز: ...${escH((r.deviceId||'').slice(-12))} • ${new Date(r.createdAt).toLocaleDateString('ar-EG')}</div>
+          </div>
+          <div style="display:flex;gap:5px">
+            <button class="btn bgr bsm" onclick="aprvDev('${r.id}')">✅ موافقة</button>
+            <button class="btn bre bsm" onclick="rejDev('${r.id}')">❌ رفض</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }catch(e){bx.innerHTML=`<div style="color:var(--re);text-align:center;padding:16px;font-size:12px">${escH(e.message)}</div>`;}
+}
+async function aprvDev(id){
+  try{ await api('/admin/devices/'+id+'/approve',{method:'POST'}); rDevices(); updBadges(); toast('✅ تم قبول الجهاز','ok'); }
+  catch(e){ toast(e.message,'er'); }
+}
+async function rejDev(id){
+  try{ await api('/admin/devices/'+id+'/reject',{method:'POST'}); rDevices(); updBadges(); }
+  catch(e){ toast(e.message,'er'); }
+}
+
+// ════════════════════════════════════════════════
+// EDIT REQUESTS
+// ════════════════════════════════════════════════
+async function rEditReqs(){
+  const bx=$('editList');
+  bx.innerHTML='<div style="color:var(--mu2);text-align:center;padding:16px;font-size:12px">⏳ جاري تحميل الطلبات...</div>';
+  try{
+    const d=await api('/admin/edit-requests?status=pending');
+    const reqs=d.requests||[];
+    if(!reqs.length){bx.innerHTML='<div style="color:var(--mu2);text-align:center;padding:16px;font-size:12px">لا توجد طلبات تعديل معلقة</div>';return;}
+    bx.innerHTML=reqs.map(r=>`<div style="padding:12px;background:var(--s2);border-radius:10px;margin-bottom:8px;border:1px solid var(--g)18"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${escH(r.userName||'طالب')}</b> <span class="bdg b-pu">${escH(stageLabel(r.userStage)||'')}</span><div style="font-size:11px;color:var(--mu2)">${escH(r.userEmail||'')}</div><div style="margin-top:7px;font-size:12px">الحقل: ${escH(r.field)}</div><div style="font-size:12px;color:var(--mu2)">السبب: ${escH(r.reason||'—')}</div></div><div style="display:flex;gap:5px;align-items:center"><button class="btn bgr bsm" onclick="aprvE('${r.id}')">موافقة</button><button class="btn bre bsm" onclick="rejE('${r.id}')">رفض</button></div></div></div>`).join('');
+  }catch(e){bx.innerHTML=`<div style="color:var(--re);text-align:center;padding:16px;font-size:12px">${escH(e.message)}</div>`;}
+}
+async function aprvE(id){try{await api('/admin/edit-requests/'+id+'/approve',{method:'POST'});toast('تمت الموافقة على الطلب','ok');rEditReqs();}catch(e){toast(e.message,'er');}}
+async function rejE(id){try{await api('/admin/edit-requests/'+id+'/reject',{method:'POST'});toast('تم رفض الطلب');rEditReqs();}catch(e){toast(e.message,'er');}}
+
+// ════════════════════════════════════════════════
+// VIDEOS — Upload to Bunny via API
+// ════════════════════════════════════════════════
+let selFile=null;
+function onFilePick(inp){ if(inp.files[0]) setFile(inp.files[0]); }
+
+function initDragDrop(){
+  const uz=$('upZone'); if(!uz)return;
+  uz.addEventListener('dragover', e=>{e.preventDefault();uz.classList.add('drag');});
+  uz.addEventListener('dragleave', ()=>uz.classList.remove('drag'));
+  uz.addEventListener('drop', e=>{
+    e.preventDefault(); uz.classList.remove('drag');
+    const f=e.dataTransfer.files[0];
+    if(f&&f.type.startsWith('video/')) setFile(f); else toast('الملف ليس فيديو ❌','er');
+  });
+}
+
+function setFile(f){
+  selFile=f;
+  const metaVideo=document.createElement('video');
+  const metaUrl=URL.createObjectURL(f);
+  metaVideo.preload='metadata';
+  metaVideo.onloadedmetadata=()=>{ if(Number.isFinite(metaVideo.duration)) $('vdur').value=Math.ceil(metaVideo.duration); URL.revokeObjectURL(metaUrl); };
+  metaVideo.onerror=()=>URL.revokeObjectURL(metaUrl);
+  metaVideo.src=metaUrl;
+  $('upIco').textContent='✅'; $('upLbl').textContent='تم الاختيار!';
+  $('upSub').textContent=f.name+' — '+fmtBytes(f.size);
+  $('filePrev').style.display='block';
+  $('prevNm').textContent=f.name;
+  $('prevSz').textContent=fmtBytes(f.size);
+  if(!$('vn').value) $('vn').value=f.name.replace(/\.[^/.]+$/,'').replace(/[-_]/g,' ');
+}
+function clearFile(){
+  selFile=null; $('vf').value='';
+  $('upIco').textContent='🎬'; $('upLbl').textContent='اسحب الفيديو هنا أو اضغط للاختيار';
+  $('upSub').textContent='MP4, MOV, WebM — رفع مباشر بدون تجميع الملف في الذاكرة';
+  $('filePrev').style.display='none';
+  $('progT').style.display='none'; $('progI').style.display='none';
+}
+
+async function uploadVid(){
+  const n=fv('vn'), s=fv('vs'), o=parseInt(fv('vo'))||1, month=fv('vm'), duration=parseInt(fv('vdur'))||0, subjectId=fv('vsubject');
+  const msg=$('vMsg');
+  if(!selFile){sm(msg,'اختر ملف فيديو أولاً','er');return;}
+  if(!n){sm(msg,'ادخل اسم الدرس','er');return;}
+  if(!s){sm(msg,'اختر المرحلة','er');return;}
+  if(!subjectId){sm(msg,'اختر المادة الخاصة بالفيديو','er');return;}
+  if(duration<1){sm(msg,'تعذر تحديد مدة الفيديو؛ أدخل المدة بالثواني','er');return;}
+
+  const btn=$('upBtn'); btn.disabled=true; btn.textContent='⏳ جاري الرفع...';
+  $('progT').style.display='block'; $('progI').style.display='flex';
+  $('progF').style.width='0'; $('progP').textContent='0%';
+  sm(msg,'📤 جاري الرفع على السيرفر...','in');
+
+  try{
+    // Send the File as the raw request body. This avoids multipart parsing
+    // and whole-file buffering before the API streams bytes to Bunny Storage.
+    await new Promise((res,rej)=>{
+      const ext=selFile.name.split('.').pop().toLowerCase();
+      const mimeByExt={mp4:'video/mp4',mov:'video/quicktime',webm:'video/webm'};
+      const contentType=mimeByExt[ext];
+      if(!contentType){rej(new Error('الصيغ المسموحة MP4 أو MOV أو WebM'));return;}
+      const params=new URLSearchParams({title:n,stage:mapStage(s),order:String(o),section:month,subjectId,duration:String(duration),isPaid:'true'});
+      const xhr=new XMLHttpRequest();
+      xhr.open('POST', API+'/videos/admin/upload-stream?'+params.toString());
+      TK.hdrs() && Object.entries(TK.hdrs()).forEach(([k,v])=>xhr.setRequestHeader(k,v));
+      xhr.setRequestHeader('Content-Type',contentType);
+      xhr.upload.onprogress=e=>{
+        if(e.lengthComputable){
+          const pct=Math.round(e.loaded/e.total*100);
+          $('progF').style.width=pct+'%'; $('progP').textContent=pct+'%';
+          $('progS').textContent=fmtBytes(e.loaded)+' / '+fmtBytes(e.total);
+          if(pct<30)$('progI').children[1].textContent='📖 جاري الرفع...';
+          else if(pct<90)$('progI').children[1].textContent='⚙️ جاري المعالجة...';
+          else $('progI').children[1].textContent='✅ اكتمل!';
+        }
+      };
+      xhr.onload=()=>{let data={};try{data=JSON.parse(xhr.responseText||'{}');}catch{} if(xhr.status<300){res(data);}else{rej(new Error(data.error||'فشل الرفع'));}};
+      xhr.onerror=()=>rej(new Error('خطأ في الشبكة'));
+      xhr.send(selFile);
+    });
+
+    $('progF').style.width='100%'; $('progP').textContent='100%';
+    sm(msg,'✅ تم رفع الفيديو بنجاح على السيرفر!','ok');
+    clearFile(); $('vn').value=''; $('vdur').value=''; rVids(); fillVidSel();
+    toast('تم رفع الفيديو ✅','ok');
+  }catch(err){
+    sm(msg,'❌ '+err.message,'er'); toast('فشل الرفع','er');
+  }finally{
+    btn.disabled=false; btn.textContent='📤 رفع الفيديو';
+  }
+}
+
+async function rVids(){
+  const filt=$('vFilt')?.value||'';
+  const bx=$('vList');
+  try{
+    const d=await api('/videos/admin/all');
+    let vids=d.videos||[];
+    if(filt) vids=vids.filter(v=>v.stage===mapStage(filt));
+    $('vCnt').textContent=(d.videos||[]).length+' فيديو';
+    if(!vids.length){bx.innerHTML='<div style="text-align:center;padding:20px;color:var(--mu2)">لا توجد فيديوهات</div>';return;}
+    bx.innerHTML=vids.map(v=>`
+      <div style="display:flex;align-items:center;gap:9px;padding:11px 12px;background:var(--s2);border-radius:10px;margin-bottom:7px;border:1px solid var(--bd)">
+        <div style="width:30px;height:30px;background:linear-gradient(135deg,var(--p),var(--pu));border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:900;flex-shrink:0;color:#fff">${v.order||1}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escH(v.title)}</div>
+          <div style="color:var(--mu2);font-size:10px">${stageLabel(v.stage)} • ${escH(v.subjectName||'بدون مادة')} • ${escH(v.section||'بدون شهر')} • ${v.fileSize||''} • <span class="bdg ${v.status==='ready'?'b-g':'b-gold'}">${v.status==='ready'?'جاهز':'معالجة'}</span></div>
+        </div>
+        <div style="display:flex;gap:4px;flex-shrink:0">
+          ${v.bunnyUrl?`<a href="${v.bunnyUrl}" target="_blank" class="btn bgh bsm">▶️ معاينة</a>`:''}
+          <button class="btn bgh bsm" onclick="moveVideo('${v.id}',${Math.max(0,Number(v.order||0)-1)})" title="تقليل الترتيب">↑</button>
+          <button class="btn bgh bsm" onclick="moveVideo('${v.id}',${Number(v.order||0)+1})" title="زيادة الترتيب">↓</button>
+          <button class="btn bgh bsm" onclick="editVideoMeta('${v.id}')">✏️</button>
+          <button class="btn bre bsm" onclick="delV('${v.id}')">🗑</button>
+        </div>
+      </div>`).join('');
+  }catch(e){bx.innerHTML=`<div style="text-align:center;padding:20px;color:var(--re)">${escH(e.message)}</div>`;}
+}
+
+async function moveVideo(id,order){
+  try{await api('/videos/admin/'+id,{method:'PUT',body:JSON.stringify({order})});await rVids();toast('تم تحديث ترتيب الفيديو','ok');}
+  catch(e){toast(e.message,'er');}
+}
+async function editVideoMeta(id){
+  try{
+    const d=await api('/videos/admin/all'); const v=(d.videos||[]).find(x=>x.id===id); if(!v)throw new Error('الفيديو غير موجود');
+    const title=prompt('عنوان الفيديو:',v.title); if(title===null)return; if(!title.trim())throw new Error('العنوان مطلوب');
+    const section=prompt('الشهر بصيغة YYYY-MM، أو اتركه فارغاً:',v.section||''); if(section===null)return;
+    const orderText=prompt('ترتيب الفيديو (رقم صحيح):',String(v.order??0)); if(orderText===null)return;
+    const order=Number(orderText); if(!Number.isInteger(order)||order<0||order>100000)throw new Error('الترتيب غير صحيح');
+    await api('/videos/admin/'+id,{method:'PUT',body:JSON.stringify({title:title.trim(),section:section.trim()||null,order})});
+    await rVids(); toast('تم تعديل بيانات الفيديو','ok');
+  }catch(e){toast(e.message,'er');}
+}
+
+async function delV(id){
+  if(!confirm('حذف الفيديو نهائياً من السيرفر؟'))return;
+  try{ await api('/videos/admin/'+id,{method:'DELETE'}); rVids(); fillVidSel(); toast('تم الحذف','ok'); }
+  catch(e){ toast(e.message,'er'); }
+}
+
+async function fillVidSel(){
+  const sel=$('evl'); if(!sel)return;
+  try{
+    const d=await api('/videos/admin/all');
+    const stage=fv('estg')?mapStage(fv('estg')):''; const subjectId=fv('esubject');
+    const vids=(d.videos||[]).filter(v=>(!stage||v.stage===stage)&&(!subjectId||v.subjectId===subjectId));
+    sel.innerHTML='<option value="">بدون ربط</option>'+vids.map(v=>`<option value="${v.id}">[${v.order}] ${escH(v.title)} — ${escH(v.subjectName||'بدون مادة')} (${stageLabel(v.stage)})</option>`).join('');
+  }catch{}
+}
+
+// ════════════════════════════════════════════════
+// EXAM BUILDER
+// ════════════════════════════════════════════════
+let Qs=[], editExamId=null;
+
+function addQ(){
+  saveQValues();
+  Qs.push({id:'q'+Date.now(), text:'', image:null, pts:1, options:[{id:'a',text:''},{id:'b',text:''},{id:'c',text:''},{id:'d',text:''}], correct:'a', explain:''});
+  renderQ();
+  setTimeout(()=>{const b=document.querySelectorAll('.qblk');if(b.length)b[b.length-1].scrollIntoView({behavior:'smooth',block:'nearest'});},100);
+}
+function saveQValues(){
+  Qs.forEach((q,qi)=>{
+    const pts=$('q-pts-'+qi); if(pts) q.pts=parseFloat(pts.value)||1;
+    const txt=$('q-txt-'+qi); if(txt) q.text=txt.value;
+    const exp=$('q-exp-'+qi); if(exp) q.explain=exp.value;
+    q.options.forEach((op,ci)=>{const inp=$('q-ch-'+qi+'-'+ci);if(inp)q.options[ci].text=inp.value;});
+  });
+}
+function renderQ(){
+  const bx=$('qList'), lt=['أ','ب','ج','د'];
+  $('qEmpty').style.display=Qs.length?'none':'block';
+  if(!Qs.length){bx.innerHTML='';return;}
+  bx.innerHTML=Qs.map((q,qi)=>`
+    <div class="qblk" id="qblk-${qi}">
+      <div class="qn">${qi+1}</div>
+      <div style="padding-right:32px">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px">
+          <label style="color:var(--g);margin:0;font-size:11px;white-space:nowrap">درجة:</label>
+          <input id="q-pts-${qi}" type="number" min="0.5" step="0.5" value="${q.pts||1}" style="width:64px;font-size:12px" onchange="Qs[${qi}].pts=parseFloat(this.value)||1"/>
+        </div>
+        <div class="fg"><label>نص السؤال</label>
+          <textarea id="q-txt-${qi}" rows="2" style="resize:vertical;font-size:12px" onblur="Qs[${qi}].text=this.value" placeholder="اكتب نص السؤال...">${escH(q.text||'')}</textarea>
+        </div>
+        <div class="fg"><label>صورة (اختياري)</label>
+          <input type="file" accept="image/*" onchange="setQImg(${qi},this)" style="padding:6px;font-size:11px"/>
+          ${q.image?`<div style="margin-top:6px;position:relative;display:inline-block"><img src="${q.image}" style="max-height:70px;border-radius:7px;border:1px solid var(--bd)"/>
+            <button onclick="Qs[${qi}].image=null;renderQ()" style="position:absolute;top:-5px;left:-5px;background:var(--re);color:#fff;border:none;border-radius:50%;width:16px;height:16px;cursor:pointer;font-size:9px;display:grid;place-items:center">✕</button></div>`:''}
+        </div>
+        <label style="margin-bottom:7px;display:block;font-size:11px;color:var(--mu2)">الاختيارات — اضغط الحرف ليصبح الإجابة الصحيحة ✅</label>
+        ${q.options.map((op,ci)=>`
+          <div class="qch">
+            <div class="qchl ${op.id===q.correct?'cor':''}" onclick="saveQValues();Qs[${qi}].correct='${op.id}';renderQ()" title="الإجابة الصحيحة">${lt[ci]}</div>
+            <input id="q-ch-${qi}-${ci}" value="${escH(op.text)}" onblur="Qs[${qi}].options[${ci}].text=this.value" placeholder="الاختيار ${ci+1}" style="font-size:12px"/>
+          </div>`).join('')}
+        <div class="fg" style="margin-top:7px"><label>شرح الإجابة</label>
+          <input id="q-exp-${qi}" value="${escH(q.explain||'')}" onblur="Qs[${qi}].explain=this.value" placeholder="اختياري" style="font-size:12px"/>
+        </div>
+        <div style="display:flex;gap:5px;margin-top:5px">
+          ${qi>0?`<button class="btn bgh bsm" onclick="saveQValues();mvQ(${qi},-1)">↑ أعلى</button>`:''}
+          ${qi<Qs.length-1?`<button class="btn bgh bsm" onclick="saveQValues();mvQ(${qi},1)">↓ أسفل</button>`:''}
+          <button class="btn bre bsm" onclick="saveQValues();Qs.splice(${qi},1);renderQ()">🗑 حذف</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+async function setQImg(qi,inp){
+  if(!inp.files[0])return; saveQValues();
+  Qs[qi].image=await rf(inp.files[0]); renderQ();
+}
+function mvQ(qi,d){const t=Qs[qi];Qs[qi]=Qs[qi+d];Qs[qi+d]=t;renderQ();}
+
+async function saveExam(){
+  const n=fv('en'),s=fv('estg'),tm=parseInt(fv('etm'))||30,vl=fv('evl'),subjectId=fv('esubject'),section=fv('emonth'),order=parseInt(fv('eorder'))||0,msg=$('eMsg');
+  saveQValues();
+  if(!n||!s){sm(msg,'اكمل اسم الامتحان والمرحلة','er');return;}
+  if(!Qs.length){sm(msg,'أضف أسئلة أولاً','er');return;}
+  if(Qs.some(q=>!q.text?.trim()&&!q.image)){sm(msg,'بعض الأسئلة فارغة','er');return;}
+  if(Qs.some(q=>q.options.some(op=>!op.text?.trim()))){sm(msg,'بعض الاختيارات فارغة','er');return;}
+  const payload={title:n,stage:mapStage(s),timeMin:tm,linkedVideo:vl||undefined,subjectId:subjectId||undefined,section:section||undefined,order,questions:Qs.map(q=>({...q}))};
+  sm(msg,'⏳ جاري الحفظ...','in');
+  try{
+    if(editExamId){
+      await api('/exams/admin/'+editExamId,{method:'PUT',body:JSON.stringify(payload)});
+      editExamId=null; $('saveExamBtn').textContent='💾 حفظ الامتحان';
+      sm(msg,'✅ تم التحديث','ok');
+    } else {
+      await api('/exams/admin/create',{method:'POST',body:JSON.stringify(payload)});
+      sm(msg,'✅ تم الحفظ: '+Qs.length+' سؤال','ok');
+    }
+    Qs=[]; renderQ(); $('en').value=''; $('emonth').value=''; $('eorder').value='0'; $('evl').value=''; $('eMsg').textContent=''; rExams(); toast('تم حفظ الامتحان ✅','ok');
+  }catch(e){sm(msg,e.message,'er');}
+}
+
+async function rExams(){
+  const bx=$('examList');
+  try{
+    const ed=await api('/exams/admin/all');
+    const exs=ed.exams||[];
+    if(!exs.length){bx.innerHTML='<div style="color:var(--mu2);text-align:center;padding:14px;font-size:12px">لا توجد امتحانات</div>';return;}
+    bx.innerHTML=exs.map(e=>`
+      <div style="background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:8px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:7px">
+          <div style="flex:1">
+            <div style="font-weight:900;font-size:13px">${escH(e.title)}</div>
+            <div style="color:var(--mu2);font-size:10px;margin-top:2px">${stageLabel(e.stage)} • ${escH(e.subjectName||'بدون مادة')} • ${escH(e.section||'بدون شهر')} • ترتيب ${e.order} • ${e.questCount} سؤال • ${e.totalPts} درجة • ⏱ ${e.timeMin} د</div>
+          </div>
+          <div style="display:flex;gap:4px;flex-shrink:0">
+            <button class="btn bgh bsm" onclick="moveExam('${e.id}',${Math.max(0,Number(e.order||0)-1)})" title="تقليل الترتيب">↑</button>
+            <button class="btn bgh bsm" onclick="moveExam('${e.id}',${Number(e.order||0)+1})" title="زيادة الترتيب">↓</button>
+            <button class="btn bgh bsm" onclick="editExam('${e.id}')">✏️ تعديل</button>
+            <button class="btn bre bsm" onclick="delEx('${e.id}')">🗑</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }catch(e){bx.innerHTML=`<div style="color:var(--re);text-align:center;padding:14px;font-size:12px">${escH(e.message)}</div>`;}
+}
+async function moveExam(id,order){
+  try{await api('/exams/admin/'+id,{method:'PUT',body:JSON.stringify({order})});await rExams();toast('تم تحديث ترتيب الامتحان','ok');}
+  catch(e){toast(e.message,'er');}
+}
+async function editExam(id){
+  try{
+    const d=await api('/exams/admin/'+id); const e=d.exam; if(!e)throw new Error('بيانات الامتحان غير متاحة');
+    editExamId=id; $('en').value=e.title||''; $('etm').value=e.timeMin||30;
+    const stageOptions=[...$('estg').options].filter(o=>o.text.includes('إعدادي')||o.text.includes('ثانوي')); const target=stageOptions.find(o=>mapStage(o.text)===e.stage);
+    if(!target)throw new Error('المرحلة غير معروفة'); $('estg').value=target.value;
+    await loadExamSubjects(); $('esubject').value=e.subjectId||''; await fillVidSel(); $('evl').value=e.linkedVideo||'';
+    $('emonth').value=e.section||''; $('eorder').value=e.order??0;
+    Qs=(e.questions||[]).map(q=>({...q,options:(q.options||[]).map(o=>({...o}))})); renderQ();
+    $('saveExamBtn').textContent='💾 حفظ تعديلات الامتحان'; $('eMsg').textContent='جاري تعديل امتحان موجود — احفظ التغييرات عند الانتهاء';
+    $('en').scrollIntoView({behavior:'smooth',block:'center'}); toast('تم تحميل الامتحان للتعديل','ok');
+  }catch(e){toast(e.message,'er');}
+}
+async function delEx(id){
+  if(!confirm('حذف الامتحان؟'))return;
+  try{ await api('/exams/admin/'+id,{method:'DELETE'}); rExams(); toast('تم الحذف','ok'); }
+  catch(e){ toast(e.message,'er'); }
+}
+
+// ════════════════════════════════════════════════
+// Q&A
+// ════════════════════════════════════════════════
+let selQId=null, _qaF='all';
+function fQA(f){ _qaF=f; rQA(f); }
+
+async function rQA(f='all'){
+  _qaF=f;
+  ['all','new','done'].forEach(k=>{const b=$('qaBtn-'+k);if(b)b.style.borderColor=k===f?'var(--p)':'';});
+  const bx=$('qaList');
+  bx.innerHTML='<div style="text-align:center;padding:24px;color:var(--mu2);font-size:12px">⏳</div>';
+  try{
+    const status = f==='new'?'pending': f==='done'?'answered':'all';
+    const d=await api('/qa/admin/all?status='+status);
+    const qs=d.questions||[];
+    if(!qs.length){bx.innerHTML='<div style="text-align:center;padding:24px;color:var(--mu2);font-size:12px">لا توجد أسئلة</div>';return;}
+    bx.innerHTML=qs.map(q=>`
+      <div class="qa-card ${q.status==='pending'?'new-q':''}" onclick="selQ('${q.id}')" id="qacard-${q.id}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <div style="font-weight:700;font-size:12px">${escH(q.userName||'—')} <span class="bdg b-pu" style="font-size:9px">${stageLabel(q.userStage)||''}</span></div>
+          <span class="bdg ${q.status==='answered'?'b-g':'b-gold'}">${q.status==='answered'?'✅ رُدّ':'⏳ جديد'}</span>
+        </div>
+        <div style="font-size:11px;color:var(--mu2)">${escH((q.text||'').slice(0,70)||'[ملف]')}</div>
+        ${q.imageUrl?`<img src="${q.imageUrl}" style="max-height:36px;border-radius:5px;margin-top:5px;object-fit:cover"/>`:'' }
+        ${q.audioUrl?`<div class="qa-aud">🎵 رسالة صوتية مرفقة</div>`:''}
+        ${q.replyAudio?`<div class="qa-aud" style="color:var(--gr)">🎤 رد صوتي مرفق</div>`:''}
+        <div style="color:var(--mu);font-size:10px;margin-top:4px">${new Date(q.createdAt).toLocaleDateString('ar-EG')}</div>
+      </div>`).join('');
+  }catch(e){bx.innerHTML=`<div style="text-align:center;padding:24px;color:var(--re);font-size:12px">${escH(e.message)}</div>`;}
+}
+
+function selQ(id){
+  selQId=id;
+  $('repPanel').style.display='block';
+  $('rTxt').value=''; $('rMsg').innerHTML='';
+  $('rImg').value=''; $('rAud').value=''; if($('rFile'))$('rFile').value=''; $('rAudInfo').textContent='';
+  // Find in DOM and show preview
+  const card=document.getElementById('qacard-'+id);
+  if(card){
+    $('qPrev').innerHTML=`<div style="font-weight:700;font-size:12px;margin-bottom:7px;color:var(--g)">📩 سؤال محدد</div>`+card.innerHTML;
+  }
+  loadTeacherConversation(id);
+}
+
+async function loadTeacherConversation(id){
+  const box=$('qaConversation'); if(!box)return;
+  box.innerHTML='<div style="font-size:11px;color:var(--mu2)">⏳ تحميل سجل المحادثة...</div>';
+  try{
+    const d=await api('/qa/admin/'+id+'/messages'); const rows=d.messages||[];
+    box.innerHTML=`<div style="font-weight:700;font-size:11px;margin-bottom:6px">سجل الرسائل (${rows.length})</div>`+(rows.map(m=>`<div style="padding:8px;margin:5px 0;border-radius:8px;background:${m.senderRole==='admin'?'var(--p)12':'var(--bg)'};border:1px solid var(--bd)">
+      <div style="font-size:10px;color:var(--mu2);margin-bottom:4px">${m.senderRole==='admin'?'المدرس':'الطالب'} • ${new Date(m.createdAt).toLocaleString('ar-EG')}</div>
+      ${m.body?`<div style="font-size:12px;white-space:pre-wrap">${escH(m.body)}</div>`:''}
+      ${m.attachmentUrl?(m.attachmentType==='audio'?`<audio controls src="${m.attachmentUrl}" style="width:100%"></audio>`:`<a target="_blank" rel="noopener" href="${m.attachmentUrl}">📎 فتح ${m.attachmentType==='pdf'?'PDF':'الصورة'}</a>`):''}
+    </div>`).join('')||'<div style="font-size:11px;color:var(--mu2)">لا توجد رسائل متابعة بعد.</div>');
+  }catch(e){box.innerHTML=`<div style="color:var(--re);font-size:11px">${escH(e.message)}</div>`;}
+}
+
+async function sendRep(){
+  const msg=$('rMsg');
+  if(!selQId){sm(msg,'اختر سؤالاً أولاً','er');return;}
+  const txt=$('rTxt').value.trim(), imgF=$('rImg').files[0], audF=$('rAud').files[0], fileF=$('rFile')?.files[0];
+  if(!txt&&!imgF&&!audF&&!fileF){sm(msg,'اكتب رداً أو ارفع مرفقاً','er');return;}
+  sm(msg,'⏳ جاري الإرسال...','in');
+  try{
+    const form=new FormData();
+    if(txt)   form.append('text', txt);
+    if(imgF)  form.append('image', imgF);
+    if(audF)  form.append('audio', audF);
+    if(fileF) form.append('file', fileF);
+    await apiForm('/qa/admin/'+selQId+'/reply', form);
+    sm(msg,'✅ تم إرسال الرد بنجاح','ok');
+    $('rImg').value=''; $('rAud').value=''; if($('rFile'))$('rFile').value=''; $('rTxt').value=''; $('rAudInfo').textContent='';
+    rQA(_qaF); loadTeacherConversation(selQId); updBadges(); toast('تم إرسال الرد ✅','ok');
+  }catch(err){ sm(msg,'❌ '+err.message,'er'); }
+}
+
+$('rAud').addEventListener('change', function(){
+  const f=this.files[0], info=$('rAudInfo');
+  if(f&&info) info.textContent='📁 '+f.name+' — '+fmtBytes(f.size);
+  else if(info) info.textContent='';
+});
+
+// ════════════════════════════════════════════════
+// OFFERS
+// ════════════════════════════════════════════════
+async function addOffer(){
+  const t=fv('ot'), d=$('od').value.trim(), u=fv('ou'), dc=parseInt(fv('odc'))||0;
+  if(!t){toast('اكمل عنوان العرض','er');return;}
+  try{
+    await api('/admin/offers',{method:'POST',body:JSON.stringify({title:t,details:d,validUntil:u||undefined,discount:dc})});
+    rOffers(); toast('✅ تم إضافة العرض','ok');
+    $('ot').value=''; $('od').value=''; $('ou').value=''; $('odc').value='';
+  }catch(e){toast(e.message,'er');}
+}
+async function rOffers(){
+  const bx=$('oList'), now=new Date();
+  try{
+    const d=await api('/admin/offers');
+    const os=d.offers||[];
+    if(!os.length){bx.innerHTML='<div style="color:var(--mu2);text-align:center;padding:12px;font-size:12px">لا توجد عروض</div>';return;}
+    bx.innerHTML=os.map(o=>`
+      <div style="padding:11px;background:var(--s2);border-radius:9px;margin-bottom:7px;border:1px solid ${o.validUntil&&new Date(o.validUntil)>=now?'var(--g)18':'var(--bd)'}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div style="font-weight:900;color:var(--g);font-size:12px">${escH(o.title)}</div>
+            <div style="color:var(--mu2);font-size:10px;margin-top:2px">${escH(o.details||'')}${o.validUntil?' • حتى '+o.validUntil:''}${o.discount?' • خصم '+o.discount+'%':''}</div>
+          </div>
+          <button class="btn bre bsm" onclick="delOff('${o.id}')">🗑</button>
+        </div>
+      </div>`).join('');
+  }catch(e){bx.innerHTML=`<div style="color:var(--re);text-align:center;padding:12px;font-size:12px">${escH(e.message)}</div>`;}
+}
+async function delOff(id){
+  try{ await api('/admin/offers/'+id,{method:'DELETE'}); rOffers(); }
+  catch(e){ toast(e.message,'er'); }
+}
+
+// ════════════════════════════════════════════════
+// CONFIG / SETTINGS
+// ════════════════════════════════════════════════
+async function rCfg(){
+  try{
+    const d=await api('/payments/admin/config');
+    const c=d.config||{};
+    $('svf').value=c.vodafone_number||'';
+    $('spr').value=c.monthly_price||150;
+  }catch{}
+}
+async function svCfg(){
+  const vf=fv('svf'), pr=fv('spr'), np=fv('snp');
+  try{
+    const patch={};
+    if(vf) patch.vodafone_number=vf;
+    if(pr) patch.monthly_price=pr;
+    await api('/payments/admin/config',{method:'PUT',body:JSON.stringify(patch)});
+    let pwChanged=false;
+    if(np){
+      if(np.length<8) throw new Error('كلمة المرور الجديدة يجب ألا تقل عن 8 أحرف');
+      const oldPw=window.prompt('أدخل كلمة المرور الحالية لتأكيد التغيير');
+      if(!oldPw) throw new Error('لم يتم تغيير كلمة المرور: لم تُدخل كلمة المرور الحالية');
+      await api('/auth/change-password',{method:'POST',body:JSON.stringify({oldPassword:oldPw,newPassword:np})});
+      pwChanged=true;
+    }
+    sm($('cfgMsg'),pwChanged?'✅ تم الحفظ وتغيير كلمة المرور — سجّل الدخول من جديد':'✅ تم الحفظ','ok'); toast('تم الحفظ ✅','ok');
+    if(pwChanged) setTimeout(()=>{try{sessionStorage.removeItem('_adm_tk')}catch{} location.reload()},1800);
+  }catch(e){ sm($('cfgMsg'),e.message,'er'); }
+}
+function resetAll(){toast('⚠️ مسح البيانات متاح من قاعدة البيانات مباشرة','in');}
+
+// ════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════
+renderQ();
+initDragDrop();
+</script>
+</body>
+</html>
