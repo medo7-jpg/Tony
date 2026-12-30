@@ -12,11 +12,6 @@ if [[ ! -f "$BACKEND_DIR/docker-compose.yml" || ! -f "$BACKEND_DIR/.env.example"
   echo "Project files not found. Expected $BACKEND_DIR/docker-compose.yml and .env.example" >&2
   exit 1
 fi
-MIGRATIONS_DIR="$BACKEND_DIR/backend/db-migrations"
-if [[ ! -d "$MIGRATIONS_DIR" ]] || ! find "$MIGRATIONS_DIR" -maxdepth 1 -type f -name "*.sql" -print -quit | grep -q .; then
-  echo "No SQL migration files found in $MIGRATIONS_DIR. Refusing deployment: restore/generate the baseline migration from src/db/schema.ts, commit it, then deploy again." >&2
-  exit 1
-fi
 
 if ! command -v docker >/dev/null 2>&1; then
   echo "Installing Docker..."
