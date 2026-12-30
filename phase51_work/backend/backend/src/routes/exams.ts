@@ -108,8 +108,8 @@ examsRouter.get('/', requireStudent, async (c) => {
   return c.json({ exams: list })
 })
 
-const RETRY_COOLDOWN_MIN = Math.max(0, Number(process.env.EXAM_RETRY_COOLDOWN_MIN ?? 5))
-const MAX_ATTEMPTS = Math.max(0, Number(process.env.EXAM_MAX_ATTEMPTS ?? 10)) // 0 = unlimited
+const RETRY_COOLDOWN_MIN = Math.max(0, Number(process.env.EXAM_RETRY_COOLDOWN_MIN ?? 0))
+const MAX_ATTEMPTS = Math.max(0, Number(process.env.EXAM_MAX_ATTEMPTS ?? 0)) // 0 = unlimited
 
 /** Slows answer-probing: after a FAILED attempt the student must wait before the next one. */
 async function checkRetryPolicy(userId: string, examId: string, now: Date):
@@ -153,7 +153,7 @@ examsRouter.post('/:id/start', requireStudent, async (c) => {
   if (!gate.allowed) return c.json({ error: gate.reason, locked: true }, 403)
 
   const now = new Date()
-  // Retry policy (EXAM_RETRY_COOLDOWN_MIN minutes after a failed attempt, optional EXAM_MAX_ATTEMPTS).
+  // Retry policy is unlimited by default; optional limits can be explicitly configured by the platform owner.
   const retry = await checkRetryPolicy(userId, examId, now)
   if (!retry.allowed) return c.json({ error: retry.reason, retryAfterSecs: retry.retryAfterSecs }, retry.status)
   // Serialize starts per student. Without this lock, two simultaneous start
