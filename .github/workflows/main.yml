@@ -1,0 +1,26 @@
+name: Unzip File
+on:
+  workflow_dispatch: # يسمح لك بتشغيل الأداة بضغطة زر متى شئت
+
+permissions:
+  contents: write # يمنح الأداة صلاحية تعديل الملفات داخل المستودع
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب الملفات
+        uses: actions/checkout@v4
+
+      - name: فك الضغط وحذف الملف المضغوط
+        run: |
+          unzip -o albda3_phase56_fixed (1).zip
+          rm albda3_phase56_fixed (1).zip
+
+      - name: حفظ الملفات المفكوكة في المستودع
+        run: |
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
+          git add .
+          git commit -m "فك ضغط الملفات تلقائياً"
+          git push
