@@ -6,6 +6,8 @@ RUN npm ci
 
 COPY . .
 RUN npm run build
+# The checked-in snapshot has metadata but no SQL. Rebuild a complete baseline from the authoritative schema.
+RUN npm run db:generate:baseline
 
 # ── Production image ──────────────────────────
 FROM node:22-alpine AS production
