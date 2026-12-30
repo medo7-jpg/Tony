@@ -70,7 +70,7 @@ test('database schema is built by a one-shot migrate service before the API star
   assert.match(compose, /\n  migrate:\n/)
   assert.match(compose, /command:\s*\["node", "dist\/migrate\.js"\]/)
   assert.match(compose, /migrate:\s*\n\s*condition: service_completed_successfully/)
-  assert.match(dockerfile, /COPY --from=builder --chown=node:node \/app\/db-migrations \.\/db-migrations/)
+  assert.match(dockerfile, /npm run db:generate:baseline/)\n  assert.match(dockerfile, /COPY --from=builder --chown=node:node \/app\/db-migrations \.\/db-migrations/)
 })
 
 test('one-time-code delivery settings reach the API container', () => {
