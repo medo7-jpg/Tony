@@ -9,6 +9,7 @@ coverage/
 # Database backups contain private student and payment data.
 backups/
 *.sql
+!phase51_work/backend/backend/db-migrations/*.sql
 *.sql.gz
 *.sql.gz.enc
 *.manifest.txt
